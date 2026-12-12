@@ -3,7 +3,7 @@ extends Container
 # Export
 @export var icon: TextureRect
 @export var overlay: PanelContainer
-@export var indicator: PanelContainer
+@export var indicator: CanvasItem
 
 @export var context: AppContext
 @export var properties: Window
@@ -46,6 +46,7 @@ func _process(delta: float) -> void:
 	
 	# Update indicator
 	indicator.visible = instance.is_running()
+	indicator.rotation_degrees += 2
 	
 	# Set labels
 	label_title.text = instance.title

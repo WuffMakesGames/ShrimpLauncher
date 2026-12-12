@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://dvc87flpy4kte"]
+[gd_scene load_steps=24 format=3 uid="uid://dvc87flpy4kte"]
 
 [ext_resource type="Theme" uid="uid://q6urdlhd8fm1" path="res://resources/themes/default_dark.tres" id="1_7wmau"]
 [ext_resource type="Script" uid="uid://lw2qnw5f5ua1" path="res://elements/scripts/category_item.gd" id="1_ovtgv"]
@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://d2cvamdxuxanr" path="res://scenes/panels/InstanceProperties.tscn" id="5_75i4n"]
 [ext_resource type="Script" uid="uid://b838dru0dwmpi" path="res://addons/reeboo_card_fx/card_tilt.gd" id="6_bv4or"]
 [ext_resource type="LabelSettings" uid="uid://5bnat3gcjl3" path="res://resources/cards/CardLabelSettings.tres" id="7_bv4or"]
+[ext_resource type="Texture2D" uid="uid://b8vauk5sbhk0k" path="res://assets/icons/loader-2.svg" id="8_564et"]
 [ext_resource type="Script" uid="uid://cckvqvaag3m1e" path="res://elements/scripts/app_context.gd" id="10_1wmlj"]
 
 [sub_resource type="Gradient" id="Gradient_lkiw2"]
@@ -56,16 +57,6 @@ shader_parameter/sweep_position = -1.0
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_p45p2"]
 viewport_path = NodePath("Card/SubViewport")
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1wmlj"]
-bg_color = Color(0, 0, 0, 0.7019608)
-border_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 32
-corner_radius_top_right = 32
-corner_radius_bottom_right = 32
-corner_radius_bottom_left = 32
-
-[sub_resource type="LabelSettings" id="LabelSettings_564et"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dx0u5"]
 content_margin_left = 4.0
@@ -117,7 +108,7 @@ theme = ExtResource("1_7wmau")
 script = ExtResource("1_ovtgv")
 icon = NodePath("Card/SubViewport/Icon")
 overlay = NodePath("Card/SubViewport/Icon/Overlay")
-indicator = NodePath("Card/SubViewport/Icon/Playing")
+indicator = NodePath("Card/SubViewport/Icon/Indicator")
 context = NodePath("AppContext")
 properties = NodePath("AppProperties")
 icon_material = SubResource("ShaderMaterial_564et")
@@ -150,25 +141,9 @@ expand_mode = 5
 stretch_mode = 5
 metadata/_edit_use_anchors_ = true
 
-[node name="Playing" type="PanelContainer" parent="Card/SubViewport/Icon"]
-custom_minimum_size = Vector2(100, 32)
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -50.0
-offset_top = 8.0
-offset_right = 50.0
-offset_bottom = 40.0
-grow_horizontal = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_1wmlj")
-
-[node name="Label" type="Label" parent="Card/SubViewport/Icon/Playing"]
-layout_mode = 2
-text = "Playing"
-label_settings = SubResource("LabelSettings_564et")
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="Indicator" type="Sprite2D" parent="Card/SubViewport/Icon"]
+position = Vector2(16, 16)
+texture = ExtResource("8_564et")
 
 [node name="Overlay" type="PanelContainer" parent="Card/SubViewport/Icon"]
 layout_mode = 1

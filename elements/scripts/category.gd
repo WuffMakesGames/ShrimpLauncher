@@ -2,7 +2,7 @@ extends VBoxContainer
 
 # Variables
 @onready var panel: PanelContainer = $PanelContainer
-@onready var dummy: Panel = $PanelContainer/Dummy
+@onready var dummy: Control = $PanelContainer/Dummy
 @onready var list: HFlowContainer = $PanelContainer/Dummy/Items
 
 @onready var itemPrefab: PackedScene = preload("res://elements/CategoryItem.tscn")

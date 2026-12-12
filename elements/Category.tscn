@@ -52,7 +52,7 @@ size_flags_vertical = 0
 mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxEmpty_wpk3r")
 
-[node name="Dummy" type="Panel" parent="PanelContainer"]
+[node name="Dummy" type="Control" parent="PanelContainer"]
 layout_mode = 2
 
 [node name="Items" type="HFlowContainer" parent="PanelContainer/Dummy"]
