@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3 uid="uid://oc45oemd1ku2"]
+
+[ext_resource type="FontFile" uid="uid://dyjx5ew3ptgpn" path="res://assets/fonts/segoe/Segoe UI.ttf" id="1_jkdto"]
+[ext_resource type="Script" uid="uid://cckvqvaag3m1e" path="res://elements/scripts/app_context.gd" id="2_jd4hp"]
+
+[sub_resource type="Theme" id="Theme_orjtu"]
+default_font = ExtResource("1_jkdto")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xnysj"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.122252, 0.122252, 0.122252, 1)
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 0.341176)
+border_blend = true
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mnvh7"]
+bg_color = Color(0, 0, 0, 0.305882)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_mnvh7"]
+color = Color(0.18359, 0.18359, 0.18359, 1)
+grow_begin = -4.0
+grow_end = -4.0
+
+[node name="AppContext" type="PopupMenu"]
+oversampling_override = 1.0
+size = Vector2i(176, 148)
+visible = true
+theme = SubResource("Theme_orjtu")
+theme_override_colors/font_disabled_color = Color(0.485703, 0.485704, 0.485703, 1)
+theme_override_constants/icon_max_width = 16
+theme_override_styles/panel = SubResource("StyleBoxFlat_xnysj")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mnvh7")
+theme_override_styles/separator = SubResource("StyleBoxLine_mnvh7")
+script = ExtResource("2_jd4hp")

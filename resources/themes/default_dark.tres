@@ -1,10 +1,10 @@
 [gd_resource type="Theme" load_steps=12 format=3 uid="uid://q6urdlhd8fm1"]
 
 [ext_resource type="FontFile" uid="uid://ci65yw1rvo8sy" path="res://assets/fonts/segoe/Segoe UI Semibold.ttf" id="1_thr7l"]
-[ext_resource type="StyleBox" uid="uid://1kfmwwiyxlim" path="res://assets/styles/outline_focused.tres" id="1_tq4lc"]
-[ext_resource type="StyleBox" uid="uid://coaatlbjypp87" path="res://assets/styles/hovered.tres" id="1_x0nhu"]
-[ext_resource type="StyleBox" uid="uid://hrudqijvihgb" path="res://assets/styles/outline.tres" id="2_4bvjd"]
-[ext_resource type="StyleBox" uid="uid://c32nu0if8la1b" path="res://assets/styles/pressed.tres" id="2_dklf7"]
+[ext_resource type="StyleBox" uid="uid://1kfmwwiyxlim" path="res://resources/outline_focused.tres" id="1_tq4lc"]
+[ext_resource type="StyleBox" uid="uid://coaatlbjypp87" path="res://resources/hovered.tres" id="1_x0nhu"]
+[ext_resource type="StyleBox" uid="uid://hrudqijvihgb" path="res://resources/outline.tres" id="2_4bvjd"]
+[ext_resource type="StyleBox" uid="uid://c32nu0if8la1b" path="res://resources/pressed.tres" id="2_dklf7"]
 [ext_resource type="FontFile" uid="uid://dyjx5ew3ptgpn" path="res://assets/fonts/segoe/Segoe UI.ttf" id="5_tq4lc"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gdfqk"]

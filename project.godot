@@ -35,16 +35,6 @@ window/size/viewport_height=700
 
 enabled=PackedStringArray("res://addons/SmoothScroll/plugin.cfg", "res://addons/discord-rpc-gd/plugin.cfg", "res://addons/icon_explorer/plugin.cfg", "res://addons/native_dialogs/plugin.cfg", "res://addons/uuid/plugin.cfg")
 
-[file_customization]
-
-folder_colors={
-"res://assets/": "red",
-"res://classes/": "orange",
-"res://globals/": "gray",
-"res://scenes/": "teal",
-"res://shaders/": "pink"
-}
-
 [input]
 
 ui_accept={

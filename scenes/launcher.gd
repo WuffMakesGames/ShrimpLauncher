@@ -4,7 +4,7 @@ extends Control
 @export var categories: Control
 
 # Variables
-@onready var category_node: PackedScene = preload("res://classes/ui_elements/Category.tscn") 
+@onready var category_node: PackedScene = preload("res://elements/Category.tscn") 
 var last_focused: Control
 
 # Methods
@@ -18,10 +18,10 @@ func _ready() -> void:
 func _update():
 	for child in categories.get_children(): child.free()
 	
-	# Create groups and add instances
+	# Create groups and add app instances
 	var cache: Dictionary = {}
-	for instance: AppInstance in Global.instances:
-		var groupname = instance.groupname
+	for app: AppInstance in Global.instances:
+		var groupname = app.groupname
 		if groupname == "": groupname = "Unsorted"
 		
 		# Create group
@@ -31,8 +31,8 @@ func _update():
 			group.set_deferred("name", groupname)
 			cache.set(groupname, group)
 		
-		# Add instance to group
-		group.call_deferred("add_instance", instance)
+		# Add app instance to group
+		group.call_deferred("add", app)
 	
 	# Sort groups and add to list
 	cache.sort()

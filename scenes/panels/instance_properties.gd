@@ -28,7 +28,7 @@ func open(instance: AppInstance) -> void:
 	
 	%InputSteamAppID.text_changed.connect	(func(text): edit_instance.steam_appid = int(text))
 	
-	# Update
+	# Update inputs
 	%InputTitle.text = instance.title
 	%InputGroupname.text = instance.groupname
 	%InputNotes.text = instance.notes

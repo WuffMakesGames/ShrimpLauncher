@@ -1,9 +1,12 @@
-[gd_scene load_steps=6 format=3 uid="uid://b0r7t7r2ei5u2"]
+[gd_scene load_steps=7 format=3 uid="uid://b0r7t7r2ei5u2"]
 
-[ext_resource type="Script" uid="uid://djflhhgx0oip7" path="res://classes/ui_elements/category_label.gd" id="1_n6fhs"]
-[ext_resource type="Script" uid="uid://cbv0s0bgvydof" path="res://classes/ui_elements/category.gd" id="1_wpk3r"]
+[ext_resource type="Script" uid="uid://djflhhgx0oip7" path="res://elements/scripts/category_label.gd" id="1_n6fhs"]
+[ext_resource type="Script" uid="uid://cbv0s0bgvydof" path="res://elements/scripts/category.gd" id="1_wpk3r"]
 [ext_resource type="Texture2D" uid="uid://bb7h6tj7kw5r4" path="res://assets/icons/chevron-down.svg" id="2_wpk3r"]
 [ext_resource type="FontFile" uid="uid://ct3a205v2m0dy" path="res://assets/fonts/segoe/Segoe UI Bold.ttf" id="3_m5m4e"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_2xiy3"]
+viewport_path = NodePath("SubViewport")
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wpk3r"]
 content_margin_left = 16.0
@@ -27,7 +30,8 @@ script = ExtResource("1_n6fhs")
 
 [node name="Icon" type="TextureRect" parent="Label"]
 layout_mode = 2
-texture = ExtResource("2_wpk3r")
+texture = SubResource("ViewportTexture_2xiy3")
+stretch_mode = 3
 
 [node name="Label" type="RichTextLabel" parent="Label"]
 layout_mode = 2
@@ -44,14 +48,27 @@ mouse_filter = 1
 
 [node name="PanelContainer" type="PanelContainer" parent="."]
 layout_mode = 2
+size_flags_vertical = 0
 mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxEmpty_wpk3r")
 
-[node name="Items" type="HFlowContainer" parent="PanelContainer"]
+[node name="Dummy" type="Panel" parent="PanelContainer"]
 layout_mode = 2
+
+[node name="Items" type="HFlowContainer" parent="PanelContainer/Dummy"]
+layout_mode = 0
+offset_right = 933.0
 size_flags_vertical = 3
 theme_override_constants/h_separation = 16
 theme_override_constants/v_separation = 16
+
+[node name="SubViewport" type="SubViewport" parent="."]
+transparent_bg = true
+size = Vector2i(24, 24)
+
+[node name="Sprite2D" type="Sprite2D" parent="SubViewport"]
+position = Vector2(12, 10)
+texture = ExtResource("2_wpk3r")
 
 [connection signal="closed" from="Label" to="." method="_on_label_closed"]
 [connection signal="opened" from="Label" to="." method="_on_label_opened"]

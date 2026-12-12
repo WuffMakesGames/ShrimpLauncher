@@ -4,9 +4,9 @@
 [ext_resource type="Script" uid="uid://bo8iv55d8kths" path="res://scenes/launcher.gd" id="2_mriyj"]
 [ext_resource type="Texture2D" uid="uid://c0g4i6wcn35c7" path="res://assets/icons/library-plus.svg" id="3_mriyj"]
 [ext_resource type="Texture2D" uid="uid://cdmsod3eykvbs" path="res://assets/icons/settings.svg" id="4_8tmsh"]
-[ext_resource type="PackedScene" uid="uid://b0r7t7r2ei5u2" path="res://classes/ui_elements/Category.tscn" id="5_ky0ix"]
+[ext_resource type="PackedScene" uid="uid://b0r7t7r2ei5u2" path="res://elements/Category.tscn" id="5_ky0ix"]
 [ext_resource type="Script" uid="uid://bgqglerkcylxx" path="res://addons/SmoothScroll/smooth_scroll_container.gd" id="6_ky0ix"]
-[ext_resource type="PackedScene" uid="uid://cmh7mq83127d3" path="res://classes/ui_elements/Achievement.tscn" id="8_8tmsh"]
+[ext_resource type="PackedScene" uid="uid://cmh7mq83127d3" path="res://elements/Achievement.tscn" id="8_8tmsh"]
 [ext_resource type="Script" uid="uid://b7h0k2h2qwlqv" path="res://addons/SmoothScroll/scroll_damper/expo_scroll_damper.gd" id="8_ewsvl"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_o7xn7"]

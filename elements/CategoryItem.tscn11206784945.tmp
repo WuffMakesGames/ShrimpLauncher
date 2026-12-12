@@ -1,0 +1,189 @@
+[gd_scene load_steps=19 format=3 uid="uid://dvc87flpy4kte"]
+
+[ext_resource type="Theme" uid="uid://q6urdlhd8fm1" path="res://assets/themes/default_dark.tres" id="1_7wmau"]
+[ext_resource type="Script" uid="uid://lw2qnw5f5ua1" path="res://elements/scripts/category_item.gd" id="1_ovtgv"]
+[ext_resource type="Texture2D" uid="uid://ci1ifdfhrndd4" path="res://assets/images/default_grid.png" id="2_dx0u5"]
+[ext_resource type="Material" uid="uid://cegtnde5ttjqb" path="res://resources/CardMaterial.tres" id="3_bv4or"]
+[ext_resource type="Shader" uid="uid://6ysx0fhpv5ji" path="res://addons/reeboo_card_fx/shaders/shine_sweep.gdshader" id="4_lkiw2"]
+[ext_resource type="FontFile" uid="uid://dyjx5ew3ptgpn" path="res://assets/fonts/segoe/Segoe UI.ttf" id="4_mnvh7"]
+[ext_resource type="StyleBox" uid="uid://7odinthfaiue" path="res://assets/styles/item_hover_border.tres" id="4_opu10"]
+[ext_resource type="PackedScene" uid="uid://d2cvamdxuxanr" path="res://scenes/panels/InstanceProperties.tscn" id="5_75i4n"]
+[ext_resource type="Script" uid="uid://b838dru0dwmpi" path="res://addons/reeboo_card_fx/card_tilt.gd" id="6_bv4or"]
+[ext_resource type="LabelSettings" uid="uid://5bnat3gcjl3" path="res://resources/CardLabelSettings.tres" id="7_bv4or"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1wmlj"]
+shader = ExtResource("4_lkiw2")
+shader_parameter/tilt = Vector2(0, 0)
+shader_parameter/max_tilt_deg = 16.0
+shader_parameter/fov_deg = 55.0
+shader_parameter/flip = 0.0
+shader_parameter/margin = 0.14
+shader_parameter/card_size = Vector2(0, 0)
+shader_parameter/corner_radius = 0.0249999994412
+shader_parameter/hover = 0.0
+shader_parameter/hover_brightness = 0.0
+shader_parameter/light_strength = 0.35
+shader_parameter/glare = 0.22
+shader_parameter/shadow_strength = 0.249999994412
+shader_parameter/shadow_softness = 0.06
+shader_parameter/shadow_offset = Vector2(0.025, 0.04)
+shader_parameter/back_tint = Color(1, 1, 1, 1)
+shader_parameter/global_tint = Color(1, 1, 1, 1)
+shader_parameter/strength = 0.0
+shader_parameter/shine_color = Color(1, 0.98, 0.92, 1)
+shader_parameter/width = 0.12
+shader_parameter/angle_deg = 60.0
+shader_parameter/interval = 2.6
+shader_parameter/sweep_time = 0.9
+shader_parameter/tilt_response = 1.0
+shader_parameter/bright_parts_only = 0.3
+shader_parameter/sweep_position = -1.0
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_p45p2"]
+viewport_path = NodePath("Card/SubViewport")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dx0u5"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7wmau"]
+
+[sub_resource type="Theme" id="Theme_orjtu"]
+default_font = ExtResource("4_mnvh7")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xnysj"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.122252, 0.122252, 0.122252, 1)
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 0.341176)
+border_blend = true
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mnvh7"]
+bg_color = Color(0, 0, 0, 0.305882)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_mnvh7"]
+color = Color(0.18359, 0.18359, 0.18359, 1)
+grow_begin = -4.0
+grow_end = -4.0
+
+[node name="CategoryItem" type="MarginContainer" node_paths=PackedStringArray("icon", "overlay", "label_title", "label_time")]
+custom_minimum_size = Vector2(170, 0)
+anchors_preset = -1
+anchor_right = 0.176166
+anchor_bottom = 0.364286
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 2
+theme = ExtResource("1_7wmau")
+script = ExtResource("1_ovtgv")
+icon = NodePath("Card/SubViewport/Icon")
+overlay = NodePath("Card/SubViewport/Icon/Overlay")
+icon_material = ExtResource("3_bv4or")
+label_title = NodePath("Card/SubViewport/Icon/Overlay/HBoxContainer/Title")
+label_time = NodePath("Card/SubViewport/Icon/Overlay/HBoxContainer/Playtime")
+
+[node name="Card" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_1wmlj")
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = SubResource("ViewportTexture_p45p2")
+expand_mode = 5
+stretch_mode = 5
+script = ExtResource("6_bv4or")
+tilt_amount = 0.25
+metadata/_edit_use_anchors_ = true
+
+[node name="SubViewport" type="SubViewport" parent="Card"]
+size = Vector2i(170, 255)
+
+[node name="Icon" type="TextureRect" parent="Card/SubViewport"]
+texture_filter = 2
+offset_right = 170.0
+offset_bottom = 255.0
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("2_dx0u5")
+expand_mode = 5
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="Overlay" type="PanelContainer" parent="Card/SubViewport/Icon"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_dx0u5")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Card/SubViewport/Icon/Overlay"]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="Title" type="Label" parent="Card/SubViewport/Icon/Overlay/HBoxContainer"]
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+theme_type_variation = &"GridLabel"
+text = "Title"
+label_settings = ExtResource("7_bv4or")
+autowrap_mode = 2
+
+[node name="VSeparator" type="VSeparator" parent="Card/SubViewport/Icon/Overlay/HBoxContainer"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_7wmau")
+
+[node name="Playtime" type="Label" parent="Card/SubViewport/Icon/Overlay/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_type_variation = &"GridLabel"
+text = "Playtime"
+label_settings = ExtResource("7_bv4or")
+horizontal_alignment = 2
+
+[node name="Border" type="Panel" parent="."]
+unique_name_in_owner = true
+z_index = -1
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("4_opu10")
+
+[node name="FileCover" type="NativeFileDialog" parent="."]
+title = "Open a File"
+file_mode = 0
+filters = PackedStringArray("png", "jpg", "bmp")
+
+[node name="AppContext" type="PopupMenu" parent="."]
+oversampling_override = 1.0
+size = Vector2i(176, 148)
+theme = SubResource("Theme_orjtu")
+theme_override_colors/font_disabled_color = Color(0.485703, 0.485704, 0.485703, 1)
+theme_override_constants/icon_max_width = 16
+theme_override_styles/panel = SubResource("StyleBoxFlat_xnysj")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mnvh7")
+theme_override_styles/separator = SubResource("StyleBoxLine_mnvh7")
+
+[node name="AppProperties" parent="." instance=ExtResource("5_75i4n")]
+oversampling_override = 1.0
+visible = false
+
+[connection signal="file_selected" from="FileCover" to="." method="_on_file_cover_file_selected"]
+[connection signal="id_pressed" from="AppContext" to="." method="_on_popup_menu_id_pressed"]

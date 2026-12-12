@@ -1,6 +1,6 @@
 [gd_scene load_steps=12 format=3 uid="uid://d2cvamdxuxanr"]
 
-[ext_resource type="Theme" uid="uid://q6urdlhd8fm1" path="res://assets/themes/default_dark.tres" id="1_ol5x6"]
+[ext_resource type="Theme" uid="uid://q6urdlhd8fm1" path="res://resources/themes/default_dark.tres" id="1_ol5x6"]
 [ext_resource type="Script" uid="uid://cdejifc82tt3l" path="res://scenes/panels/instance_properties.gd" id="2_gx8uw"]
 [ext_resource type="Texture2D" uid="uid://dq2wxxbqyir8w" path="res://assets/icons/check.svg" id="7_5mxr0"]
 [ext_resource type="Texture2D" uid="uid://cuekvs4wik6np" path="res://assets/icons/cancel.svg" id="8_gvl1e"]

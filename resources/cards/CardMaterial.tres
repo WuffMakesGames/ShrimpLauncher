@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" load_steps=4 format=3 uid="uid://cegtnde5ttjqb"]
+
+[ext_resource type="Shader" uid="uid://cml2ev0fi5u5j" path="res://resources/cards/ItemHover.gdshader" id="1_2bxfc"]
+
+[sub_resource type="Gradient" id="Gradient_lkiw2"]
+offsets = PackedFloat32Array(0.5063291, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.31061712, 0.31061712, 0.3106171, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bv4or"]
+gradient = SubResource("Gradient_lkiw2")
+fill_to = Vector2(0, 1)
+metadata/_snap_enabled = true
+
+[resource]
+shader = ExtResource("1_2bxfc")
+shader_parameter/hover = 0.0
+shader_parameter/gradient = SubResource("GradientTexture2D_bv4or")

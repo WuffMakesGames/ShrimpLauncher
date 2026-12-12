@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://cmh7mq83127d3"]
 
-[ext_resource type="Theme" uid="uid://q6urdlhd8fm1" path="res://assets/themes/default_dark.tres" id="1_oqfj8"]
+[ext_resource type="Theme" uid="uid://q6urdlhd8fm1" path="res://resources/themes/default_dark.tres" id="1_oqfj8"]
 [ext_resource type="Texture2D" uid="uid://cpbmmkg3s0ilt" path="res://assets/images/hidden_achievement.png" id="2_4nf4k"]
 
 [node name="Achievement" type="PanelContainer"]
