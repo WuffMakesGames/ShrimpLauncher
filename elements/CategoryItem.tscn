@@ -53,7 +53,7 @@ grow_begin = -4.0
 grow_end = -4.0
 
 [node name="CategoryItem" type="MarginContainer" unique_id=89108889 node_paths=PackedStringArray("context", "properties", "card")]
-custom_minimum_size = Vector2(200, 0)
+custom_minimum_size = Vector2(180, 0)
 anchors_preset = -1
 anchor_right = 0.176166
 anchor_bottom = 0.364286
