@@ -5,7 +5,7 @@ signal closed
 # Variables
 @onready var open: bool = true
 @onready var icon: TextureRect = $Icon
-@onready var label: RichTextLabel = $Label
+@onready var label: Label = $Label
 
 # Process
 func _gui_input(event: InputEvent) -> void:

@@ -1,16 +1,23 @@
 extends Node
 
-func _ready() -> void:
-	print("Initializing Discord Rich Presence...")
-	
+# Process ================================================================
+func _ready() -> void:	
 	DiscordRPC.app_id = 1161745725659549786
-	DiscordRPC.details = ""
-	DiscordRPC.state = "Looking for something to play"
-	DiscordRPC.start_timestamp = int(Time.get_unix_time_from_system())
-	DiscordRPC.refresh()
-	
+	setBrowsing()
 	print(DiscordRPC.get_current_user())
 
-func _update() -> void:
-	pass
-	
+# Methods ================================================================
+func getTimestamp() -> int:
+	return int(Time.get_unix_time_from_system())
+
+func setApplication(app: AppInstance) -> void:
+	DiscordRPC.details = ""
+	DiscordRPC.state = str("Playing ", app.title)
+	DiscordRPC.start_timestamp = getTimestamp()
+	DiscordRPC.refresh()
+
+func setBrowsing():
+	DiscordRPC.details = ""
+	DiscordRPC.state = "Looking for something to play"
+	DiscordRPC.start_timestamp = getTimestamp()
+	DiscordRPC.refresh()

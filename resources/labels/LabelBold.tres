@@ -1,0 +1,8 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://dya86piicsujq"]
+
+[ext_resource type="FontFile" uid="uid://ct3a205v2m0dy" path="res://assets/fonts/segoe/Segoe UI Bold.ttf" id="1_1g73x"]
+
+[resource]
+font = ExtResource("1_1g73x")
+font_size = 14
+font_color = Color(0.8646751, 0.86467516, 0.8646751, 1)

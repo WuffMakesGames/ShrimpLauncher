@@ -130,10 +130,14 @@ func set_base_scale(s: Vector2) -> void:
 func _process(delta: float) -> void:
 	var dt := minf(delta, 1.0 / 30.0)
 	_time += dt
+	
+	# Get hover
 	var rect := get_card_rect()
 	var mouse := get_local_mouse_position()
 	if hover_mode == HoverMode.AUTO:
-		set_hovered(is_visible_in_tree() and rect.has_point(mouse))
+		set_hovered(is_visible_in_tree() and get_viewport_rect().has_point(get_global_mouse_position()) and rect.has_point(mouse))
+	
+	# Get target
 	var target := Vector2.ZERO
 	if _has_override:
 		target = _override_target
@@ -142,6 +146,7 @@ func _process(delta: float) -> void:
 		target = rel.clamp(Vector2(-1, -1), Vector2(1, 1)) * tilt_amount
 	else:
 		target = Vector2(sin(_time * idle_sway_speed + _phase), cos(_time * idle_sway_speed * 0.77 + _phase * 1.3)) * idle_sway
+	
 	# lean into motion
 	var gp := _global_pos()
 	var v := (gp - _last_pos) / maxf(dt, 0.0001)

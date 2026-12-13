@@ -36,7 +36,7 @@ func _ready() -> void:
 	focus_entered.connect(_on_mouse_entered)
 	focus_exited.connect(_on_mouse_exited)
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if Engine.is_editor_hint(): return
 	if not instance: return
 	
@@ -45,12 +45,12 @@ func _process(delta: float) -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE if dragging is AppInstance else Control.MOUSE_FILTER_STOP
 	
 	# Update indicator
-	indicator.visible = instance.is_running()
+	indicator.visible = Launcher.appIsRunning(instance)
 	indicator.rotation_degrees += 2
 	
 	# Set labels
 	label_title.text = instance.title
-	label_time.text = instance.get_time_formatted()
+	label_time.text = instance.getTimeFormatted()
 	
 	# Set icon
 	if update_icon:
@@ -73,13 +73,14 @@ func _gui_input(event: InputEvent) -> void:
 	# Mouse buttons
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT:
-			if event.double_click: instance.launch()
+			if event.double_click:
+				Launcher.createProcess(instance)
 		elif event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
 			open_popup()
 	
 	# Inputs
 	if event.is_action_pressed("ui_accept"):
-		instance.launch()
+		Launcher.createProcess(instance)
 
 # Methods
 func open_popup():
@@ -110,12 +111,13 @@ func _on_file_cover_file_selected(path: String) -> void:
 func _on_popup_menu_id_pressed(id: int) -> void:
 	if id == context.PROPERTIES: properties.open(instance)
 	elif id == context.COVER: $FileCover.show()
+	elif id == context.LAUNCH: Launcher.createProcess(instance)
+	elif id == context.STOP: Launcher.stopProcess(instance)
 
 func _get_drag_data(_at_position: Vector2) -> Variant:
 	var preview: Control = icon.duplicate()
 	for child in preview.get_children(): preview.remove_child(child)
 	preview.custom_minimum_size.x = 100
-	instance.dragged()
 	
 	set_drag_preview(preview)
 	return instance

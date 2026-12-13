@@ -31,9 +31,10 @@ func init(app: AppInstance) -> void:
 	add_icon_item(Global.Icons.trash, "Delete", DELETE)
 	
 	# Disable items
+	var running := Launcher.appIsRunning(app)
 	set_item_disabled(get_item_index(100), true)
-	set_item_disabled(get_item_index(LAUNCH), app.is_running())
-	set_item_disabled(get_item_index(STOP), not app.is_running())
+	set_item_disabled(get_item_index(LAUNCH), running)
+	set_item_disabled(get_item_index(STOP), not running)
 	set_item_disabled(get_item_index(AWARD), app.steam_appid == 0)
 	
 	# Resize popup

@@ -8,4 +8,4 @@ func _drop_data(at_position: Vector2, data: Variant) -> void:
 	if data is AppInstance:
 		data.groupname = ""
 		data.save_config()
-		Global.send_update()
+		Launcher.send_update()

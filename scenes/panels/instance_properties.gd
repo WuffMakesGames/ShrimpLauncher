@@ -9,7 +9,7 @@ var edit_instance: AppInstance
 # Process
 func _process(delta: float) -> void:
 	if edit_instance:
-		var time = edit_instance.get_time_formatted()
+		var time = edit_instance.getTime()
 		var launches = edit_instance.launches
 		playtime.text = "Time played: {0} - Launched {1} times".format([time, launches])
 

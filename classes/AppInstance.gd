@@ -1,4 +1,4 @@
-class_name AppInstance extends Node
+class_name AppInstance extends Resource
 
 # Instance variables
 var title: String = ""
@@ -18,49 +18,9 @@ var args: String = ""
 var texture: Texture2D
 var default_texture: Texture2D = preload("res://assets/images/default_grid.png")
 
-var was_running: bool = false
-var save_timer: float = 30
-var proc_id: int
-
 var is_dragged: bool = false
 var scale: float = 1.0
 var tween: Tween
-
-# Process
-func _process(delta: float) -> void:
-	if was_running and not is_running(): save_config()
-	if is_dragged and get_viewport().gui_get_drag_data() != self: dropped()
-	
-	# Check state
-	was_running = is_running()
-	if not is_running(): return
-	
-	# Update playtime
-	playtime += delta/60
-	save_timer -= delta
-	if save_timer <= 0:
-		save_timer = 30
-		save_config()
-
-#region Constructors
-## Creates a new app instance from an executable file
-static func create_from_executable(path: String) -> AppInstance:
-	var title = path.get_slice("/", path.get_slice_count("/")-1).get_basename()
-	var instance = AppInstance.new(title, "", "", path)
-	
-	# Get steam app id
-	var directory = path.substr(0, path.rfind(path.get_file()))
-	instance.steam_appid = FileAccess.get_file_as_string(str(directory, "steam_appid.txt"))
-	
-	# Return
-	instance.save_config()
-	return instance
-
-## Creates and loads an app instance from a config file
-static func create_from_config(path: String) -> AppInstance:
-	var instance = AppInstance.new("", "", "", "")
-	instance.load_config(path)
-	return instance
 
 ## Creates an app instance with the provided details
 func _init(app_title, app_group, app_icon, app_path) -> void:
@@ -72,17 +32,20 @@ func _init(app_title, app_group, app_icon, app_path) -> void:
 	# Quick save
 	identifier = uuid.v4()
 
-#endregion
+#region Constructors
+## Creates a new app instance from an executable file
+static func create_from_executable(filename: String) -> AppInstance:
+	var appname = filename.get_slice("/", filename.get_slice_count("/")-1).get_basename()
+	var app = AppInstance.new(appname, "", "", filename)
+	app.save_config()
+	return app
 
-#region Runner methods
-func launch() -> void:
-	if OS.is_process_running(proc_id): return
-	proc_id = OS.create_process(path, args.split(","))
-	if proc_id != -1: launches += 1
-	save_config()
+## Creates and loads an app instance from a config file
+static func create_from_config(filename: String) -> AppInstance:
+	var app = AppInstance.new("", "", "", "")
+	app.load_config(filename)
+	return app
 
-func is_running() -> bool:
-	return OS.is_process_running(proc_id)
 
 #endregion
 
@@ -92,22 +55,15 @@ func fetch_texture() -> Texture2D:
 	texture = texture_loaded if texture_loaded is Texture2D else default_texture
 	return texture
 
-func get_time_formatted() -> String:
+func getTimeFormatted() -> String:
 	if playtime < 60: return str(int(playtime), " min")
 	return str(String.num(playtime/60, 1) if floor(playtime/60) < playtime/60 else int(playtime/60), " hrs")
 
-func dragged():
-	pass
-	#if tween: tween.kill()
-	#scale = 0.0
-	#is_dragged = true
-
-func dropped():
-	pass
-	#if tween: tween.kill()
-	#tween = create_tween()
-	#tween.set_ease(Tween.EASE_OUT)
-	#tween.tween_property(self, "scale", 1.0, 0.1)
+func getTime() -> String:
+	var hours := int(playtime / 60)
+	var minutes := int(playtime) % 60
+	var seconds := int(playtime * 60.0) % 60
+	return "{0}:{1}:{2}".format([hours, minutes, seconds])
 
 #endregion
 
@@ -133,7 +89,7 @@ func save_config():
 	config.set_value("run", "args", args)
 	
 	# Save config file
-	config.save(Global.get_instance_path(self))
+	config.save(Launcher.get_instance_path(self))
 
 ## Loads from a config file
 func load_config(file: String) -> void:

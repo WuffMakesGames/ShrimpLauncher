@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=12 format=3 uid="uid://q6urdlhd8fm1"]
+[gd_resource type="Theme" load_steps=16 format=3 uid="uid://q6urdlhd8fm1"]
 
 [ext_resource type="FontFile" uid="uid://ci65yw1rvo8sy" path="res://assets/fonts/segoe/Segoe UI Semibold.ttf" id="1_thr7l"]
 [ext_resource type="StyleBox" uid="uid://1kfmwwiyxlim" path="res://resources/outline_focused.tres" id="1_tq4lc"]
@@ -16,6 +16,9 @@ bg_color = Color(0.184, 0.192267, 0.2, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pugdu"]
 bg_color = Color(0.101961, 0.101961, 0.101961, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b4cc7"]
+bg_color = Color(0.13682574, 0.13682574, 0.13682568, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yk4h0"]
 
@@ -41,6 +44,29 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
+[sub_resource type="SystemFont" id="SystemFont_q1vsm"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ap406"]
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.14509805, 0.54901963, 0.77254903, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q1vsm"]
+content_margin_left = 8.0
+content_margin_right = 8.0
+bg_color = Color(0.08235294, 0.08235294, 0.08235294, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [resource]
 default_font = ExtResource("5_tq4lc")
 default_font_size = 13
@@ -48,8 +74,10 @@ AchievementPanel/base_type = &"Panel"
 AchievementPanel/styles/panel = SubResource("StyleBoxFlat_gdfqk")
 AppButton/base_type = &"Button"
 AppButton/styles/normal = ExtResource("2_4bvjd")
-BackgroundPanel/base_type = &"Panel"
-BackgroundPanel/styles/panel = SubResource("StyleBoxFlat_pugdu")
+Background_0/base_type = &"Panel"
+Background_0/styles/panel = SubResource("StyleBoxFlat_pugdu")
+Background_2/base_type = &"PanelContainer"
+Background_2/styles/panel = SubResource("StyleBoxFlat_b4cc7")
 Button/colors/font_pressed_color = Color(0.529412, 0.529412, 0.529412, 1)
 Button/colors/icon_pressed_color = Color(0.529412, 0.529412, 0.529412, 1)
 Button/fonts/font = ExtResource("1_thr7l")
@@ -63,11 +91,22 @@ ConfirmAppButton/colors/icon_normal_color = Color(0.564706, 0.792157, 1, 1)
 ConfirmAppButton/styles/normal = SubResource("StyleBoxFlat_4bvjd")
 GridLabel/base_type = &"Label"
 GridLabel/fonts/font = ExtResource("1_thr7l")
-HeaderLarge/font_sizes/font_size = 16
-HeaderLarge/fonts/font = ExtResource("1_thr7l")
 InfoLabel/base_type = &"Label"
 InfoLabel/colors/font_color = Color(0.607843, 0.607843, 0.607843, 1)
+LauncherMenuButton/base_type = &"Button"
+LauncherMenuButton/colors/font_color = Color(0.5019608, 0.5019608, 0.5019608, 1)
+LauncherMenuButton/colors/font_focus_color = Color(0.5019608, 0.5019608, 0.5019608, 1)
+LauncherMenuButton/colors/font_hover_color = Color(0.8745098, 0.8745098, 0.8745098, 1)
+LauncherMenuButton/colors/font_pressed_color = Color(0.8745098, 0.8745098, 0.8745098, 1)
+LauncherMenuButton/colors/icon_focus_color = Color(0.5647059, 0.5647059, 0.5647059, 1)
+LauncherMenuButton/colors/icon_hover_color = Color(0.8745098, 0.8745098, 0.8745098, 1)
+LauncherMenuButton/colors/icon_normal_color = Color(0.5649617, 0.5649617, 0.5649615, 1)
+LauncherMenuButton/colors/icon_pressed_color = Color(0.8745098, 0.8745098, 0.8745098, 1)
 LineEdit/styles/focus = ExtResource("1_tq4lc")
 LineEdit/styles/normal = ExtResource("2_4bvjd")
+SearchEdit/base_type = &"LineEdit"
+SearchEdit/fonts/font = SubResource("SystemFont_q1vsm")
+SearchEdit/styles/focus = SubResource("StyleBoxFlat_ap406")
+SearchEdit/styles/normal = SubResource("StyleBoxFlat_q1vsm")
 TextEdit/styles/focus = ExtResource("1_tq4lc")
 TextEdit/styles/normal = ExtResource("2_4bvjd")

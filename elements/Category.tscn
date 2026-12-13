@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://djflhhgx0oip7" path="res://elements/scripts/category_label.gd" id="1_n6fhs"]
 [ext_resource type="Script" uid="uid://cbv0s0bgvydof" path="res://elements/scripts/category.gd" id="1_wpk3r"]
 [ext_resource type="Texture2D" uid="uid://bb7h6tj7kw5r4" path="res://assets/icons/chevron-down.svg" id="2_wpk3r"]
-[ext_resource type="FontFile" uid="uid://ct3a205v2m0dy" path="res://assets/fonts/segoe/Segoe UI Bold.ttf" id="3_m5m4e"]
+[ext_resource type="LabelSettings" uid="uid://dya86piicsujq" path="res://resources/labels/LabelBold.tres" id="3_2xiy3"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_2xiy3"]
 viewport_path = NodePath("SubViewport")
@@ -33,13 +33,14 @@ layout_mode = 2
 texture = SubResource("ViewportTexture_2xiy3")
 stretch_mode = 3
 
-[node name="Label" type="RichTextLabel" parent="Label"]
+[node name="Label" type="Label" parent="Label"]
 layout_mode = 2
+size_flags_horizontal = 4
 mouse_filter = 1
-theme_override_fonts/normal_font = ExtResource("3_m5m4e")
 text = "Category"
-fit_content = true
-autowrap_mode = 0
+label_settings = ExtResource("3_2xiy3")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="HSeparator" type="HSeparator" parent="Label"]
 layout_mode = 2
@@ -56,8 +57,12 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_wpk3r")
 layout_mode = 2
 
 [node name="Items" type="HFlowContainer" parent="PanelContainer/Dummy"]
-layout_mode = 0
-offset_right = 933.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 size_flags_vertical = 3
 theme_override_constants/h_separation = 16
 theme_override_constants/v_separation = 16
@@ -67,7 +72,7 @@ transparent_bg = true
 size = Vector2i(24, 24)
 
 [node name="Sprite2D" type="Sprite2D" parent="SubViewport"]
-position = Vector2(12, 10)
+position = Vector2(13, 13)
 texture = ExtResource("2_wpk3r")
 
 [connection signal="closed" from="Label" to="." method="_on_label_closed"]

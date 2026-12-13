@@ -5,13 +5,16 @@
 [ext_resource type="Texture2D" uid="uid://dq2wxxbqyir8w" path="res://assets/icons/check.svg" id="7_5mxr0"]
 [ext_resource type="Texture2D" uid="uid://cuekvs4wik6np" path="res://assets/icons/cancel.svg" id="8_gvl1e"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ew66b"]
-
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_b1shn"]
 content_margin_left = 4.0
 content_margin_top = 4.0
 content_margin_right = 4.0
 content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ew66b"]
+content_margin_left = 12.0
+content_margin_right = 12.0
+bg_color = Color(0, 0, 0, 0.2)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cp54f"]
 content_margin_left = 12.0
@@ -19,10 +22,7 @@ content_margin_right = 12.0
 draw_center = false
 border_width_top = 1
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ew66b"]
-content_margin_left = 12.0
-content_margin_right = 12.0
-bg_color = Color(0, 0, 0, 0.2)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ew66b"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dufkc"]
 content_margin_left = 8.0
@@ -50,6 +50,7 @@ content_margin_right = 4.0
 content_margin_bottom = 4.0
 
 [node name="InstanceProperties" type="Window" node_paths=PackedStringArray("playtime")]
+oversampling_override = 1.0
 initial_position = 2
 size = Vector2i(600, 400)
 theme = ExtResource("1_ol5x6")
@@ -77,11 +78,11 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/side_margin = 0
-theme_override_styles/tab_focus = SubResource("StyleBoxEmpty_ew66b")
 theme_override_styles/panel = SubResource("StyleBoxEmpty_b1shn")
-theme_override_styles/tab_selected = SubResource("StyleBoxFlat_cp54f")
-theme_override_styles/tab_hovered = SubResource("StyleBoxFlat_ew66b")
 theme_override_styles/tab_unselected = SubResource("StyleBoxFlat_ew66b")
+theme_override_styles/tab_hovered = SubResource("StyleBoxFlat_ew66b")
+theme_override_styles/tab_selected = SubResource("StyleBoxFlat_cp54f")
+theme_override_styles/tab_focus = SubResource("StyleBoxEmpty_ew66b")
 current_tab = 0
 
 [node name="General" type="PanelContainer" parent="VBoxContainer/TabContainer"]

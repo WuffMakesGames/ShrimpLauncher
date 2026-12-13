@@ -14,8 +14,11 @@ func _process(_delta: float) -> void:
 	$Label/Label.text = name
 	
 	panel.clip_contents = panelAnimation < 1
-	dummy.custom_minimum_size.y = list.size.y * panelAnimation
+	list.visible = panelAnimation > 0
+	
+	dummy.custom_minimum_size.y = list.get_minimum_size().y * panelAnimation
 	list.modulate.a = panelAnimation
+	
 	$SubViewport/Sprite2D.rotation_degrees = (1.0 - panelAnimation) * -90
 
 # Methods
@@ -46,7 +49,7 @@ func _drop_data(_at_position: Vector2, data: Variant) -> void:
 	if data is AppInstance:
 		data.groupname = "" if name=="Unsorted" else name
 		data.save_config()
-		Global.send_update()
+		Launcher.send_update()
 
 # Signals
 func _on_label_closed() -> void:

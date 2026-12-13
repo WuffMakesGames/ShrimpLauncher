@@ -9,7 +9,7 @@ var last_focused: Control
 
 # Methods
 func _ready() -> void:
-	Global.updated.connect(_update)
+	Launcher.updated.connect(_update)
 	
 	var window = get_window()
 	window.focus_entered.connect(_on_focus_entered)
@@ -20,7 +20,7 @@ func _update():
 	
 	# Create groups and add app instances
 	var cache: Dictionary = {}
-	for app: AppInstance in Global.instances:
+	for app: AppInstance in Launcher.instances:
 		var groupname = app.groupname
 		if groupname == "": groupname = "Unsorted"
 		
@@ -51,7 +51,7 @@ func _on_add_game_pressed() -> void:
 func _on_native_file_dialog_file_selected(path: String) -> void:
 	var title = path.get_slice("/", path.get_slice_count("/")-1).get_basename()
 	var instance = AppInstance.new(title, "", "", path)
-	Global.add_instance(instance)
+	Launcher.add_instance(instance)
 	instance.save_config()
 
 func _on_focus_lost() -> void:
