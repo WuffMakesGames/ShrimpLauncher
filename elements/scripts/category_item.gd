@@ -77,6 +77,7 @@ func _gui_input(event: InputEvent) -> void:
 				Launcher.createProcess(instance)
 		elif event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
 			open_popup()
+			grab_focus()
 	
 	# Inputs
 	if event.is_action_pressed("ui_accept"):

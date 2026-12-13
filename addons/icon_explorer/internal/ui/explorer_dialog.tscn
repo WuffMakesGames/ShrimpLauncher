@@ -1,9 +1,22 @@
-[gd_scene load_steps=3 format=3 uid="uid://dyfr78rcugqaa"]
+[gd_scene format=3 uid="uid://dyfr78rcugqaa"]
 
 [ext_resource type="Script" uid="uid://b6usvt7wd2csf" path="res://addons/icon_explorer/internal/ui/explorer_dialog.gd" id="1_yupxp"]
 [ext_resource type="PackedScene" uid="uid://dnxwdqwt2eqfi" path="res://addons/icon_explorer/internal/ui/explorer/explorer.tscn" id="2_3tinl"]
 
-[node name="explorer_dialog" type="Window" node_paths=PackedStringArray("_explorer")]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2emip"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 0.365, 0.365, 1)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_detail = 1
+
+[node name="explorer_dialog" type="Window" unique_id=656319980 node_paths=PackedStringArray("_explorer")]
 disable_3d = true
 title = "Icon Explorer"
 position = Vector2i(210, 133)
@@ -14,6 +27,7 @@ transient = true
 script = ExtResource("1_yupxp")
 _explorer = NodePath("explorer")
 
-[node name="explorer" parent="." instance=ExtResource("2_3tinl")]
+[node name="explorer" parent="." unique_id=366915958 instance=ExtResource("2_3tinl")]
+theme_override_styles/panel = SubResource("StyleBoxFlat_2emip")
 
 [connection signal="about_to_popup" from="." to="." method="_on_about_to_popup"]

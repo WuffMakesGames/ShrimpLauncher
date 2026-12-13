@@ -1,4 +1,4 @@
-[gd_resource type="ShaderMaterial" load_steps=4 format=3 uid="uid://cegtnde5ttjqb"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cegtnde5ttjqb"]
 
 [ext_resource type="Shader" uid="uid://cml2ev0fi5u5j" path="res://resources/cards/ItemHover.gdshader" id="1_2bxfc"]
 

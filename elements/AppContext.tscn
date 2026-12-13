@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://oc45oemd1ku2"]
+[gd_scene format=3 uid="uid://oc45oemd1ku2"]
 
 [ext_resource type="FontFile" uid="uid://dyjx5ew3ptgpn" path="res://assets/fonts/segoe/Segoe UI.ttf" id="1_jkdto"]
 [ext_resource type="Script" uid="uid://cckvqvaag3m1e" path="res://elements/scripts/app_context.gd" id="2_jd4hp"]
@@ -33,8 +33,9 @@ color = Color(0.18359, 0.18359, 0.18359, 1)
 grow_begin = -4.0
 grow_end = -4.0
 
-[node name="AppContext" type="PopupMenu"]
+[node name="AppContext" type="PopupMenu" unique_id=1911629190]
 oversampling_override = 1.0
+position = Vector2i(0, 137)
 size = Vector2i(176, 148)
 visible = true
 theme = SubResource("Theme_orjtu")

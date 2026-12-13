@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://cpedyff3wu6c6"]
+[gd_scene format=3 uid="uid://cpedyff3wu6c6"]
 
 [ext_resource type="Theme" uid="uid://q6urdlhd8fm1" path="res://resources/themes/default_dark.tres" id="1_8tmsh"]
 [ext_resource type="Script" uid="uid://bo8iv55d8kths" path="res://scenes/launcher.gd" id="2_mriyj"]
@@ -51,7 +51,7 @@ script = ExtResource("8_ewsvl")
 [sub_resource type="Resource" id="Resource_ky0ix"]
 script = ExtResource("8_ewsvl")
 
-[node name="Launcher" type="Control" node_paths=PackedStringArray("categories")]
+[node name="Launcher" type="Control" unique_id=968485016 node_paths=PackedStringArray("categories")]
 texture_filter = 2
 layout_mode = 3
 anchors_preset = 15
@@ -63,7 +63,7 @@ theme = ExtResource("1_8tmsh")
 script = ExtResource("2_mriyj")
 categories = NodePath("Main/Body/Library/Categories")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=130169504]
 z_index = -1000
 layout_mode = 1
 anchors_preset = 15
@@ -73,7 +73,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.1, 0.1, 0.1, 1)
 
-[node name="Main" type="VBoxContainer" parent="."]
+[node name="Main" type="VBoxContainer" parent="." unique_id=870316107]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -81,23 +81,23 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Menubar" type="PanelContainer" parent="Main"]
+[node name="Menubar" type="PanelContainer" parent="Main" unique_id=1084025242]
 custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
 theme_type_variation = &"Background_2"
 
-[node name="MenuItems" type="HBoxContainer" parent="Main/Menubar"]
+[node name="MenuItems" type="HBoxContainer" parent="Main/Menubar" unique_id=1773307440]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="AddGame" type="Button" parent="Main/Menubar/MenuItems"]
+[node name="AddGame" type="Button" parent="Main/Menubar/MenuItems" unique_id=1228677647]
 layout_mode = 2
 theme_type_variation = &"LauncherMenuButton"
 text = "Add Game"
 icon = ExtResource("3_mriyj")
 flat = true
 
-[node name="Settings" type="Button" parent="Main/Menubar/MenuItems"]
+[node name="Settings" type="Button" parent="Main/Menubar/MenuItems" unique_id=445314242]
 layout_mode = 2
 theme_type_variation = &"LauncherMenuButton"
 text = "Settings
@@ -105,28 +105,28 @@ text = "Settings
 icon = ExtResource("4_8tmsh")
 flat = true
 
-[node name="Body" type="HBoxContainer" parent="Main"]
+[node name="Body" type="HBoxContainer" parent="Main" unique_id=78696245]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Sidebar" type="PanelContainer" parent="Main/Body"]
+[node name="Sidebar" type="PanelContainer" parent="Main/Body" unique_id=1193131735]
 visible = false
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_styles/panel = SubResource("StyleBoxEmpty_ky0ix")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Main/Body/Sidebar"]
+[node name="VBoxContainer" type="VBoxContainer" parent="Main/Body/Sidebar" unique_id=849627488]
 custom_minimum_size = Vector2(270, 0)
 layout_mode = 2
 
-[node name="LineEdit" type="LineEdit" parent="Main/Body/Sidebar/VBoxContainer"]
+[node name="LineEdit" type="LineEdit" parent="Main/Body/Sidebar/VBoxContainer" unique_id=195125360]
 layout_mode = 2
 size_flags_vertical = 0
 theme_type_variation = &"SearchEdit"
 placeholder_text = "Search"
 caret_blink = true
 
-[node name="SmoothScrollContainer" type="ScrollContainer" parent="Main/Body/Sidebar/VBoxContainer"]
+[node name="SmoothScrollContainer" type="ScrollContainer" parent="Main/Body/Sidebar/VBoxContainer" unique_id=2091401921]
 layout_mode = 2
 size_flags_vertical = 3
 script = ExtResource("6_ky0ix")
@@ -134,17 +134,17 @@ wheel_scroll_damper = SubResource("Resource_cl6as")
 dragging_scroll_damper = SubResource("Resource_ewsvl")
 metadata/_custom_type_script = "uid://bgqglerkcylxx"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Main/Body/Sidebar/VBoxContainer/SmoothScrollContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="Main/Body/Sidebar/VBoxContainer/SmoothScrollContainer" unique_id=908593227]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="VSeparator" type="VSeparator" parent="Main/Body"]
+[node name="VSeparator" type="VSeparator" parent="Main/Body" unique_id=1963044266]
 visible = false
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxLine_8tmsh")
 
-[node name="Library" type="ScrollContainer" parent="Main/Body"]
+[node name="Library" type="ScrollContainer" parent="Main/Body" unique_id=927345157]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -156,16 +156,16 @@ dragging_scroll_damper = SubResource("Resource_4nsu7")
 allow_horizontal_scroll = false
 metadata/_custom_type_script = "uid://bgqglerkcylxx"
 
-[node name="Categories" type="VBoxContainer" parent="Main/Body/Library"]
+[node name="Categories" type="VBoxContainer" parent="Main/Body/Library" unique_id=1547279205]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Category" parent="Main/Body/Library/Categories" instance=ExtResource("5_ky0ix")]
+[node name="Category" parent="Main/Body/Library/Categories" unique_id=1459416627 instance=ExtResource("5_ky0ix")]
 layout_mode = 2
 mouse_filter = 1
 
-[node name="Modal" type="Control" parent="."]
+[node name="Modal" type="Control" parent="." unique_id=1949489409]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -174,7 +174,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Background" type="ColorRect" parent="Modal"]
+[node name="Background" type="ColorRect" parent="Modal" unique_id=1105809937]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -183,7 +183,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.388235)
 
-[node name="Achievements" type="PanelContainer" parent="Modal"]
+[node name="Achievements" type="PanelContainer" parent="Modal" unique_id=2076969386]
 layout_mode = 0
 anchor_left = 0.129534
 anchor_top = 0.135714
@@ -194,14 +194,14 @@ grow_vertical = 2
 theme_type_variation = &"BackgroundPanel"
 metadata/_edit_use_anchors_ = true
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Modal/Achievements"]
+[node name="VBoxContainer" type="VBoxContainer" parent="Modal/Achievements" unique_id=204190242]
 layout_mode = 2
 
-[node name="PanelContainer" type="PanelContainer" parent="Modal/Achievements/VBoxContainer"]
+[node name="PanelContainer" type="PanelContainer" parent="Modal/Achievements/VBoxContainer" unique_id=58468016]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 
-[node name="SmoothScrollContainer" type="ScrollContainer" parent="Modal/Achievements/VBoxContainer"]
+[node name="SmoothScrollContainer" type="ScrollContainer" parent="Modal/Achievements/VBoxContainer" unique_id=587172769]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxEmpty_8tmsh")
@@ -210,68 +210,68 @@ wheel_scroll_damper = SubResource("Resource_mriyj")
 dragging_scroll_damper = SubResource("Resource_ky0ix")
 metadata/_custom_type_script = "uid://bgqglerkcylxx"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Modal/Achievements/VBoxContainer/SmoothScrollContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="Modal/Achievements/VBoxContainer/SmoothScrollContainer" unique_id=1550433184]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Achievement" parent="Modal/Achievements/VBoxContainer/SmoothScrollContainer/VBoxContainer" instance=ExtResource("8_8tmsh")]
+[node name="Achievement" parent="Modal/Achievements/VBoxContainer/SmoothScrollContainer/VBoxContainer" unique_id=1537786767 instance=ExtResource("8_8tmsh")]
 layout_mode = 2
 mouse_filter = 1
 
-[node name="Achievement2" parent="Modal/Achievements/VBoxContainer/SmoothScrollContainer/VBoxContainer" instance=ExtResource("8_8tmsh")]
+[node name="Achievement2" parent="Modal/Achievements/VBoxContainer/SmoothScrollContainer/VBoxContainer" unique_id=1984511919 instance=ExtResource("8_8tmsh")]
 layout_mode = 2
 mouse_filter = 1
 
-[node name="Achievement3" parent="Modal/Achievements/VBoxContainer/SmoothScrollContainer/VBoxContainer" instance=ExtResource("8_8tmsh")]
+[node name="Achievement3" parent="Modal/Achievements/VBoxContainer/SmoothScrollContainer/VBoxContainer" unique_id=25825274 instance=ExtResource("8_8tmsh")]
 layout_mode = 2
 mouse_filter = 1
 
-[node name="Achievement4" parent="Modal/Achievements/VBoxContainer/SmoothScrollContainer/VBoxContainer" instance=ExtResource("8_8tmsh")]
+[node name="Achievement4" parent="Modal/Achievements/VBoxContainer/SmoothScrollContainer/VBoxContainer" unique_id=110213549 instance=ExtResource("8_8tmsh")]
 layout_mode = 2
 mouse_filter = 1
 
-[node name="Achievement5" parent="Modal/Achievements/VBoxContainer/SmoothScrollContainer/VBoxContainer" instance=ExtResource("8_8tmsh")]
+[node name="Achievement5" parent="Modal/Achievements/VBoxContainer/SmoothScrollContainer/VBoxContainer" unique_id=1518023443 instance=ExtResource("8_8tmsh")]
 layout_mode = 2
 mouse_filter = 1
 
-[node name="Achievement6" parent="Modal/Achievements/VBoxContainer/SmoothScrollContainer/VBoxContainer" instance=ExtResource("8_8tmsh")]
+[node name="Achievement6" parent="Modal/Achievements/VBoxContainer/SmoothScrollContainer/VBoxContainer" unique_id=706735664 instance=ExtResource("8_8tmsh")]
 layout_mode = 2
 mouse_filter = 1
 
-[node name="Achievement7" parent="Modal/Achievements/VBoxContainer/SmoothScrollContainer/VBoxContainer" instance=ExtResource("8_8tmsh")]
+[node name="Achievement7" parent="Modal/Achievements/VBoxContainer/SmoothScrollContainer/VBoxContainer" unique_id=599270853 instance=ExtResource("8_8tmsh")]
 layout_mode = 2
 mouse_filter = 1
 
-[node name="Achievement8" parent="Modal/Achievements/VBoxContainer/SmoothScrollContainer/VBoxContainer" instance=ExtResource("8_8tmsh")]
+[node name="Achievement8" parent="Modal/Achievements/VBoxContainer/SmoothScrollContainer/VBoxContainer" unique_id=171146491 instance=ExtResource("8_8tmsh")]
 layout_mode = 2
 mouse_filter = 1
 
-[node name="Achievement9" parent="Modal/Achievements/VBoxContainer/SmoothScrollContainer/VBoxContainer" instance=ExtResource("8_8tmsh")]
+[node name="Achievement9" parent="Modal/Achievements/VBoxContainer/SmoothScrollContainer/VBoxContainer" unique_id=1571104583 instance=ExtResource("8_8tmsh")]
 layout_mode = 2
 mouse_filter = 1
 
-[node name="Achievement10" parent="Modal/Achievements/VBoxContainer/SmoothScrollContainer/VBoxContainer" instance=ExtResource("8_8tmsh")]
+[node name="Achievement10" parent="Modal/Achievements/VBoxContainer/SmoothScrollContainer/VBoxContainer" unique_id=332409499 instance=ExtResource("8_8tmsh")]
 layout_mode = 2
 mouse_filter = 1
 
-[node name="Achievement11" parent="Modal/Achievements/VBoxContainer/SmoothScrollContainer/VBoxContainer" instance=ExtResource("8_8tmsh")]
+[node name="Achievement11" parent="Modal/Achievements/VBoxContainer/SmoothScrollContainer/VBoxContainer" unique_id=516660050 instance=ExtResource("8_8tmsh")]
 layout_mode = 2
 mouse_filter = 1
 
-[node name="Achievement12" parent="Modal/Achievements/VBoxContainer/SmoothScrollContainer/VBoxContainer" instance=ExtResource("8_8tmsh")]
+[node name="Achievement12" parent="Modal/Achievements/VBoxContainer/SmoothScrollContainer/VBoxContainer" unique_id=1363494311 instance=ExtResource("8_8tmsh")]
 layout_mode = 2
 mouse_filter = 1
 
-[node name="Achievement13" parent="Modal/Achievements/VBoxContainer/SmoothScrollContainer/VBoxContainer" instance=ExtResource("8_8tmsh")]
+[node name="Achievement13" parent="Modal/Achievements/VBoxContainer/SmoothScrollContainer/VBoxContainer" unique_id=2077599259 instance=ExtResource("8_8tmsh")]
 layout_mode = 2
 mouse_filter = 1
 
-[node name="Achievement14" parent="Modal/Achievements/VBoxContainer/SmoothScrollContainer/VBoxContainer" instance=ExtResource("8_8tmsh")]
+[node name="Achievement14" parent="Modal/Achievements/VBoxContainer/SmoothScrollContainer/VBoxContainer" unique_id=1482121162 instance=ExtResource("8_8tmsh")]
 layout_mode = 2
 mouse_filter = 1
 
-[node name="NativeFileDialog" type="NativeFileDialog" parent="."]
+[node name="NativeFileDialog" type="NativeFileDialog" parent="." unique_id=1125211951]
 mode_overrides_title = false
 file_mode = 0
 access = 2

@@ -135,7 +135,9 @@ func _process(delta: float) -> void:
 	var rect := get_card_rect()
 	var mouse := get_local_mouse_position()
 	if hover_mode == HoverMode.AUTO:
-		set_hovered(is_visible_in_tree() and get_viewport_rect().has_point(get_global_mouse_position()) and rect.has_point(mouse))
+		set_hovered(is_visible_in_tree()
+			and get_window().has_focus()
+			and get_viewport_rect().has_point(get_global_mouse_position()) and rect.has_point(mouse))
 	
 	# Get target
 	var target := Vector2.ZERO

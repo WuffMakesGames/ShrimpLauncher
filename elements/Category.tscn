@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://b0r7t7r2ei5u2"]
+[gd_scene format=3 uid="uid://b0r7t7r2ei5u2"]
 
 [ext_resource type="Script" uid="uid://djflhhgx0oip7" path="res://elements/scripts/category_label.gd" id="1_n6fhs"]
 [ext_resource type="Script" uid="uid://cbv0s0bgvydof" path="res://elements/scripts/category.gd" id="1_wpk3r"]
@@ -14,7 +14,7 @@ content_margin_top = 8.0
 content_margin_right = 16.0
 content_margin_bottom = 12.0
 
-[node name="Category" type="VBoxContainer"]
+[node name="Category" type="VBoxContainer" unique_id=1092099937]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -23,17 +23,17 @@ grow_vertical = 2
 mouse_filter = 0
 script = ExtResource("1_wpk3r")
 
-[node name="Label" type="HBoxContainer" parent="."]
+[node name="Label" type="HBoxContainer" parent="." unique_id=1472975487]
 modulate = Color(0.646029, 0.646029, 0.646029, 1)
 layout_mode = 2
 script = ExtResource("1_n6fhs")
 
-[node name="Icon" type="TextureRect" parent="Label"]
+[node name="Icon" type="TextureRect" parent="Label" unique_id=1939035072]
 layout_mode = 2
 texture = SubResource("ViewportTexture_2xiy3")
 stretch_mode = 3
 
-[node name="Label" type="Label" parent="Label"]
+[node name="Label" type="Label" parent="Label" unique_id=1429627569]
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_filter = 1
@@ -42,21 +42,21 @@ label_settings = ExtResource("3_2xiy3")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="Label"]
+[node name="HSeparator" type="HSeparator" parent="Label" unique_id=727111566]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 1
 
-[node name="PanelContainer" type="PanelContainer" parent="."]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1351760590]
 layout_mode = 2
 size_flags_vertical = 0
 mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxEmpty_wpk3r")
 
-[node name="Dummy" type="Control" parent="PanelContainer"]
+[node name="Dummy" type="Control" parent="PanelContainer" unique_id=1323429159]
 layout_mode = 2
 
-[node name="Items" type="HFlowContainer" parent="PanelContainer/Dummy"]
+[node name="Items" type="HFlowContainer" parent="PanelContainer/Dummy" unique_id=1073318191]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -67,11 +67,11 @@ size_flags_vertical = 3
 theme_override_constants/h_separation = 16
 theme_override_constants/v_separation = 16
 
-[node name="SubViewport" type="SubViewport" parent="."]
+[node name="SubViewport" type="SubViewport" parent="." unique_id=962985151]
 transparent_bg = true
 size = Vector2i(24, 24)
 
-[node name="Sprite2D" type="Sprite2D" parent="SubViewport"]
+[node name="Sprite2D" type="Sprite2D" parent="SubViewport" unique_id=725411852]
 position = Vector2(13, 13)
 texture = ExtResource("2_wpk3r")
 

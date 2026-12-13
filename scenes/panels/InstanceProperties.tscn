@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://d2cvamdxuxanr"]
+[gd_scene format=3 uid="uid://d2cvamdxuxanr"]
 
 [ext_resource type="Theme" uid="uid://q6urdlhd8fm1" path="res://resources/themes/default_dark.tres" id="1_ol5x6"]
 [ext_resource type="Script" uid="uid://cdejifc82tt3l" path="res://scenes/panels/instance_properties.gd" id="2_gx8uw"]
@@ -49,7 +49,7 @@ content_margin_top = 4.0
 content_margin_right = 4.0
 content_margin_bottom = 4.0
 
-[node name="InstanceProperties" type="Window" node_paths=PackedStringArray("playtime")]
+[node name="InstanceProperties" type="Window" unique_id=209267590 node_paths=PackedStringArray("playtime")]
 oversampling_override = 1.0
 initial_position = 2
 size = Vector2i(600, 400)
@@ -57,7 +57,7 @@ theme = ExtResource("1_ol5x6")
 script = ExtResource("2_gx8uw")
 playtime = NodePath("VBoxContainer/PanelContainer/Playtime")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=1290877330]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -65,7 +65,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.101961, 0.101961, 0.101961, 1)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1958108408]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -73,7 +73,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 0
 
-[node name="TabContainer" type="TabContainer" parent="VBoxContainer"]
+[node name="TabContainer" type="TabContainer" parent="VBoxContainer" unique_id=1350530593]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -85,124 +85,124 @@ theme_override_styles/tab_selected = SubResource("StyleBoxFlat_cp54f")
 theme_override_styles/tab_focus = SubResource("StyleBoxEmpty_ew66b")
 current_tab = 0
 
-[node name="General" type="PanelContainer" parent="VBoxContainer/TabContainer"]
+[node name="General" type="PanelContainer" parent="VBoxContainer/TabContainer" unique_id=561712517]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_dufkc")
 metadata/_tab_index = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/TabContainer/General"]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/TabContainer/General" unique_id=1560230088]
 layout_mode = 2
 
-[node name="Title" type="HBoxContainer" parent="VBoxContainer/TabContainer/General/VBoxContainer"]
+[node name="Title" type="HBoxContainer" parent="VBoxContainer/TabContainer/General/VBoxContainer" unique_id=1930350307]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 0
 theme_override_constants/separation = 8
 
-[node name="Label" type="Label" parent="VBoxContainer/TabContainer/General/VBoxContainer/Title"]
+[node name="Label" type="Label" parent="VBoxContainer/TabContainer/General/VBoxContainer/Title" unique_id=1278429357]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_horizontal = 8
 text = "Title:"
 
-[node name="InputTitle" type="LineEdit" parent="VBoxContainer/TabContainer/General/VBoxContainer/Title"]
+[node name="InputTitle" type="LineEdit" parent="VBoxContainer/TabContainer/General/VBoxContainer/Title" unique_id=533944492]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 context_menu_enabled = false
 caret_blink = true
 
-[node name="Group" type="HBoxContainer" parent="VBoxContainer/TabContainer/General/VBoxContainer"]
+[node name="Group" type="HBoxContainer" parent="VBoxContainer/TabContainer/General/VBoxContainer" unique_id=1338363964]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 0
 theme_override_constants/separation = 8
 
-[node name="Label" type="Label" parent="VBoxContainer/TabContainer/General/VBoxContainer/Group"]
+[node name="Label" type="Label" parent="VBoxContainer/TabContainer/General/VBoxContainer/Group" unique_id=137921809]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 text = "Group:"
 
-[node name="InputGroupname" type="LineEdit" parent="VBoxContainer/TabContainer/General/VBoxContainer/Group"]
+[node name="InputGroupname" type="LineEdit" parent="VBoxContainer/TabContainer/General/VBoxContainer/Group" unique_id=1388607247]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 context_menu_enabled = false
 caret_blink = true
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/TabContainer/General/VBoxContainer"]
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/TabContainer/General/VBoxContainer" unique_id=584284200]
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxLine_ew66b")
 
-[node name="Notes" type="VBoxContainer" parent="VBoxContainer/TabContainer/General/VBoxContainer"]
+[node name="Notes" type="VBoxContainer" parent="VBoxContainer/TabContainer/General/VBoxContainer" unique_id=218634071]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Label" type="Label" parent="VBoxContainer/TabContainer/General/VBoxContainer/Notes"]
+[node name="Label" type="Label" parent="VBoxContainer/TabContainer/General/VBoxContainer/Notes" unique_id=933837151]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 text = "Notes:"
 horizontal_alignment = 1
 
-[node name="InputNotes" type="TextEdit" parent="VBoxContainer/TabContainer/General/VBoxContainer/Notes"]
+[node name="InputNotes" type="TextEdit" parent="VBoxContainer/TabContainer/General/VBoxContainer/Notes" unique_id=1984550692]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 context_menu_enabled = false
 caret_blink = true
 
-[node name="Application" type="PanelContainer" parent="VBoxContainer/TabContainer"]
+[node name="Application" type="PanelContainer" parent="VBoxContainer/TabContainer" unique_id=1669636716]
 visible = false
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_dufkc")
 metadata/_tab_index = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/TabContainer/Application"]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/TabContainer/Application" unique_id=1939139505]
 layout_mode = 2
 
-[node name="Program" type="HBoxContainer" parent="VBoxContainer/TabContainer/Application/VBoxContainer"]
+[node name="Program" type="HBoxContainer" parent="VBoxContainer/TabContainer/Application/VBoxContainer" unique_id=1862355169]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 0
 theme_override_constants/separation = 8
 
-[node name="Label" type="Label" parent="VBoxContainer/TabContainer/Application/VBoxContainer/Program"]
+[node name="Label" type="Label" parent="VBoxContainer/TabContainer/Application/VBoxContainer/Program" unique_id=1807270262]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_horizontal = 8
 text = "Program:"
 
-[node name="InputProgram" type="LineEdit" parent="VBoxContainer/TabContainer/Application/VBoxContainer/Program"]
+[node name="InputProgram" type="LineEdit" parent="VBoxContainer/TabContainer/Application/VBoxContainer/Program" unique_id=504679723]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 context_menu_enabled = false
 caret_blink = true
 
-[node name="Arguments" type="HBoxContainer" parent="VBoxContainer/TabContainer/Application/VBoxContainer"]
+[node name="Arguments" type="HBoxContainer" parent="VBoxContainer/TabContainer/Application/VBoxContainer" unique_id=2141022490]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 0
 theme_override_constants/separation = 8
 
-[node name="Label" type="Label" parent="VBoxContainer/TabContainer/Application/VBoxContainer/Arguments"]
+[node name="Label" type="Label" parent="VBoxContainer/TabContainer/Application/VBoxContainer/Arguments" unique_id=1416783268]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 text = "Arguments:"
 
-[node name="InputArguments" type="LineEdit" parent="VBoxContainer/TabContainer/Application/VBoxContainer/Arguments"]
+[node name="InputArguments" type="LineEdit" parent="VBoxContainer/TabContainer/Application/VBoxContainer/Arguments" unique_id=1074941404]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 context_menu_enabled = false
 caret_blink = true
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/TabContainer/Application/VBoxContainer"]
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/TabContainer/Application/VBoxContainer" unique_id=1352315027]
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxLine_ew66b")
 
-[node name="Label" type="Label" parent="VBoxContainer/TabContainer/Application/VBoxContainer"]
+[node name="Label" type="Label" parent="VBoxContainer/TabContainer/Application/VBoxContainer" unique_id=1711153081]
 custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
 size_flags_vertical = 6
@@ -212,39 +212,39 @@ text = "Arguments should be separated by commas, and formatted like so:
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Steam" type="PanelContainer" parent="VBoxContainer/TabContainer"]
+[node name="Steam" type="PanelContainer" parent="VBoxContainer/TabContainer" unique_id=500109582]
 visible = false
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_dufkc")
 metadata/_tab_index = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/TabContainer/Steam"]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/TabContainer/Steam" unique_id=371635959]
 layout_mode = 2
 
-[node name="AppID" type="HBoxContainer" parent="VBoxContainer/TabContainer/Steam/VBoxContainer"]
+[node name="AppID" type="HBoxContainer" parent="VBoxContainer/TabContainer/Steam/VBoxContainer" unique_id=190723945]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 0
 theme_override_constants/separation = 8
 
-[node name="Label" type="Label" parent="VBoxContainer/TabContainer/Steam/VBoxContainer/AppID"]
+[node name="Label" type="Label" parent="VBoxContainer/TabContainer/Steam/VBoxContainer/AppID" unique_id=975927264]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_horizontal = 8
 text = "App ID:"
 
-[node name="InputSteamAppID" type="LineEdit" parent="VBoxContainer/TabContainer/Steam/VBoxContainer/AppID"]
+[node name="InputSteamAppID" type="LineEdit" parent="VBoxContainer/TabContainer/Steam/VBoxContainer/AppID" unique_id=195494166]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 context_menu_enabled = false
 caret_blink = true
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/TabContainer/Steam/VBoxContainer"]
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/TabContainer/Steam/VBoxContainer" unique_id=1487511684]
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxLine_ew66b")
 
-[node name="Label" type="Label" parent="VBoxContainer/TabContainer/Steam/VBoxContainer"]
+[node name="Label" type="Label" parent="VBoxContainer/TabContainer/Steam/VBoxContainer" unique_id=423256981]
 custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
 size_flags_vertical = 6
@@ -253,31 +253,31 @@ text = "The App ID can be found in Steam by right clicking on a game and checkin
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer"]
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer" unique_id=1930391471]
 custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
 size_flags_vertical = 8
 theme_override_styles/panel = SubResource("StyleBoxEmpty_qry5q")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelContainer" unique_id=2057287729]
 visible = false
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
 
-[node name="Apply" type="Button" parent="VBoxContainer/PanelContainer/HBoxContainer"]
+[node name="Apply" type="Button" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=1304088210]
 layout_mode = 2
 theme_type_variation = &"ConfirmAppButton"
 text = "Apply"
 icon = ExtResource("7_5mxr0")
 
-[node name="Cancel" type="Button" parent="VBoxContainer/PanelContainer/HBoxContainer"]
+[node name="Cancel" type="Button" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=2136886509]
 layout_mode = 2
 theme_type_variation = &"AppButton"
 text = "Close"
 icon = ExtResource("8_gvl1e")
 
-[node name="Playtime" type="Label" parent="VBoxContainer/PanelContainer"]
+[node name="Playtime" type="Label" parent="VBoxContainer/PanelContainer" unique_id=1862709679]
 layout_mode = 2
 size_flags_horizontal = 0
 theme_type_variation = &"InfoLabel"

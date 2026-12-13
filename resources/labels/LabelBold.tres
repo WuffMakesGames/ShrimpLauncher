@@ -1,4 +1,4 @@
-[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://dya86piicsujq"]
+[gd_resource type="LabelSettings" format=3 uid="uid://dya86piicsujq"]
 
 [ext_resource type="FontFile" uid="uid://ct3a205v2m0dy" path="res://assets/fonts/segoe/Segoe UI Bold.ttf" id="1_1g73x"]
 

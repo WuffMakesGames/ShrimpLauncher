@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://dfsfoqp1jbdi2"]
+[gd_scene format=3 uid="uid://dfsfoqp1jbdi2"]
 
 [ext_resource type="Script" uid="uid://dv7vasu3k8qy6" path="res://globals/discord.gd" id="1_u3qi4"]
 
-[node name="Discord" type="Node"]
+[node name="Discord" type="Node" unique_id=29868135]
 script = ExtResource("1_u3qi4")

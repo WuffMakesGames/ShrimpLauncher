@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://dnxwdqwt2eqfi"]
+[gd_scene format=3 uid="uid://dnxwdqwt2eqfi"]
 
 [ext_resource type="Script" uid="uid://ck1n5unu5plts" path="res://addons/icon_explorer/internal/ui/explorer/explorer.gd" id="1_2oqmk"]
 [ext_resource type="Script" uid="uid://berv41imnqsr7" path="res://addons/icon_explorer/internal/ui/explorer/filter_options.gd" id="2_dkuya"]
@@ -6,15 +6,33 @@
 [ext_resource type="Script" uid="uid://be01xieuku686" path="res://addons/icon_explorer/internal/ui/explorer/option_popup.gd" id="4_03l1v"]
 [ext_resource type="PackedScene" uid="uid://bfmh2kaf2qbrx" path="res://addons/icon_explorer/internal/ui/options/options.tscn" id="5_wngaf"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2emip"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 0.365, 0.365, 1)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_detail = 1
+
+[sub_resource type="DPITexture" id="DPITexture_1ex22"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><path fill=\"#ff5d5d\" d=\"M2 1v8.586l1.293-1.293a1 1 0 0 1 1.414 0L7 10.587l2.293-2.293a1 1 0 0 1 1.414 0L13 10.586l1-1V6H9V1H2zm8 0v4h4zm-6 9.414-2 2V15h12v-2.586l-.293.293a1 1 0 0 1-1.414 0L10 10.414l-2.293 2.293a1 1 0 0 1-1.414 0L4 10.414z\"/></svg>
+"
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gnh63"]
 
-[node name="explorer" type="PanelContainer" node_paths=PackedStringArray("_filter_icon", "_filter", "_filter_options", "_preview_color", "_preview_size", "_icon_list", "_options_button", "_options_popup", "_options", "_progress_bar", "_detail_panel", "_toolbar_panel", "_preview_options_panel")]
+[node name="explorer" type="PanelContainer" unique_id=1089096962 node_paths=PackedStringArray("_filter_icon", "_filter", "_filter_options", "_preview_color", "_preview_size", "_icon_list", "_options_button", "_options_popup", "_options", "_progress_bar", "_detail_panel", "_toolbar_panel", "_preview_options_panel")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 focus_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2emip")
 script = ExtResource("1_2oqmk")
 _filter_icon = NodePath("icon_viewer/toolbar_panel/toolbar/filter_icon")
 _filter = NodePath("icon_viewer/toolbar_panel/toolbar/filter")
@@ -30,20 +48,22 @@ _detail_panel = NodePath("icon_viewer/HSplitContainer/v_box_container/detail_pan
 _toolbar_panel = NodePath("icon_viewer/toolbar_panel")
 _preview_options_panel = NodePath("icon_viewer/HSplitContainer/v_box_container/preview_options_panel")
 
-[node name="icon_viewer" type="VBoxContainer" parent="."]
+[node name="icon_viewer" type="VBoxContainer" parent="." unique_id=165552619]
 layout_mode = 2
 
-[node name="toolbar_panel" type="PanelContainer" parent="icon_viewer"]
+[node name="toolbar_panel" type="PanelContainer" parent="icon_viewer" unique_id=330845984]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2emip")
+
+[node name="toolbar" type="HBoxContainer" parent="icon_viewer/toolbar_panel" unique_id=1262316643]
 layout_mode = 2
 
-[node name="toolbar" type="HBoxContainer" parent="icon_viewer/toolbar_panel"]
+[node name="filter_icon" type="TextureRect" parent="icon_viewer/toolbar_panel/toolbar" unique_id=118010562]
 layout_mode = 2
-
-[node name="filter_icon" type="TextureRect" parent="icon_viewer/toolbar_panel/toolbar"]
-layout_mode = 2
+texture = SubResource("DPITexture_1ex22")
 stretch_mode = 5
 
-[node name="filter" type="LineEdit" parent="icon_viewer/toolbar_panel/toolbar"]
+[node name="filter" type="LineEdit" parent="icon_viewer/toolbar_panel/toolbar" unique_id=628698581]
 auto_translate_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
@@ -52,28 +72,30 @@ placeholder_text = "search icons..."
 editable = false
 clear_button_enabled = true
 
-[node name="filter_options" type="MenuButton" parent="icon_viewer/toolbar_panel/toolbar"]
+[node name="filter_options" type="MenuButton" parent="icon_viewer/toolbar_panel/toolbar" unique_id=623187257]
 layout_mode = 2
 disabled = true
+icon = SubResource("DPITexture_1ex22")
 script = ExtResource("2_dkuya")
 
-[node name="options" type="Button" parent="icon_viewer/toolbar_panel/toolbar"]
+[node name="options" type="Button" parent="icon_viewer/toolbar_panel/toolbar" unique_id=1818283321]
 layout_mode = 2
 disabled = true
+icon = SubResource("DPITexture_1ex22")
 flat = true
 
-[node name="progress_bar" type="ProgressBar" parent="icon_viewer"]
+[node name="progress_bar" type="ProgressBar" parent="icon_viewer" unique_id=1500313923]
 layout_mode = 2
 size_flags_vertical = 1
 show_percentage = false
 indeterminate = true
 editor_preview_indeterminate = true
 
-[node name="HSplitContainer" type="HSplitContainer" parent="icon_viewer"]
+[node name="HSplitContainer" type="HSplitContainer" parent="icon_viewer" unique_id=2024366337]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="icons" type="ItemList" parent="icon_viewer/HSplitContainer"]
+[node name="icons" type="ItemList" parent="icon_viewer/HSplitContainer" unique_id=566987102]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -86,18 +108,19 @@ fixed_column_width = 128
 icon_mode = 0
 fixed_icon_size = Vector2i(64, 64)
 
-[node name="v_box_container" type="VBoxContainer" parent="icon_viewer/HSplitContainer"]
+[node name="v_box_container" type="VBoxContainer" parent="icon_viewer/HSplitContainer" unique_id=337549739]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.34
 
-[node name="preview_options_panel" type="PanelContainer" parent="icon_viewer/HSplitContainer/v_box_container"]
+[node name="preview_options_panel" type="PanelContainer" parent="icon_viewer/HSplitContainer/v_box_container" unique_id=1217298985]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2emip")
+
+[node name="preview_options" type="HBoxContainer" parent="icon_viewer/HSplitContainer/v_box_container/preview_options_panel" unique_id=1080064812]
 layout_mode = 2
 
-[node name="preview_options" type="HBoxContainer" parent="icon_viewer/HSplitContainer/v_box_container/preview_options_panel"]
-layout_mode = 2
-
-[node name="preview_size" type="HSlider" parent="icon_viewer/HSplitContainer/v_box_container/preview_options_panel/preview_options"]
+[node name="preview_size" type="HSlider" parent="icon_viewer/HSplitContainer/v_box_container/preview_options_panel/preview_options" unique_id=1140657512]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
@@ -105,17 +128,17 @@ min_value = 4.0
 max_value = 8.0
 value = 6.0
 
-[node name="preview_color" type="ColorPickerButton" parent="icon_viewer/HSplitContainer/v_box_container/preview_options_panel/preview_options"]
+[node name="preview_color" type="ColorPickerButton" parent="icon_viewer/HSplitContainer/v_box_container/preview_options_panel/preview_options" unique_id=1844157525]
 custom_minimum_size = Vector2(32, 24)
 layout_mode = 2
 color = Color(1, 1, 1, 1)
 edit_alpha = false
 
-[node name="detail_panel" parent="icon_viewer/HSplitContainer/v_box_container" instance=ExtResource("3_w4j77")]
+[node name="detail_panel" parent="icon_viewer/HSplitContainer/v_box_container" unique_id=1755373467 instance=ExtResource("3_w4j77")]
 layout_mode = 2
 size_flags_stretch_ratio = 0.34
 
-[node name="option_popup" type="Window" parent="."]
+[node name="option_popup" type="Window" parent="." unique_id=951416546]
 title = "Icon Explorer Options"
 visible = false
 wrap_controls = true
@@ -123,4 +146,5 @@ transient = true
 exclusive = true
 script = ExtResource("4_03l1v")
 
-[node name="options" parent="option_popup" instance=ExtResource("5_wngaf")]
+[node name="options" parent="option_popup" unique_id=932184954 instance=ExtResource("5_wngaf")]
+theme_override_styles/panel = SubResource("StyleBoxFlat_2emip")

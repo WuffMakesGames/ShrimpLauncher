@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://dvc87flpy4kte"]
+[gd_scene format=3 uid="uid://dvc87flpy4kte"]
 
 [ext_resource type="Theme" uid="uid://q6urdlhd8fm1" path="res://resources/themes/default_dark.tres" id="1_7wmau"]
 [ext_resource type="Script" uid="uid://lw2qnw5f5ua1" path="res://elements/scripts/category_item.gd" id="1_ovtgv"]
@@ -96,7 +96,7 @@ color = Color(0.18359, 0.18359, 0.18359, 1)
 grow_begin = -4.0
 grow_end = -4.0
 
-[node name="CategoryItem" type="MarginContainer" node_paths=PackedStringArray("icon", "overlay", "indicator", "context", "properties", "label_title", "label_time")]
+[node name="CategoryItem" type="MarginContainer" unique_id=89108889 node_paths=PackedStringArray("icon", "overlay", "indicator", "context", "properties", "label_title", "label_time")]
 custom_minimum_size = Vector2(170, 0)
 anchors_preset = -1
 anchor_right = 0.176166
@@ -115,7 +115,7 @@ icon_material = SubResource("ShaderMaterial_564et")
 label_title = NodePath("Card/SubViewport/Icon/Overlay/HBoxContainer/Title")
 label_time = NodePath("Card/SubViewport/Icon/Overlay/HBoxContainer/Playtime")
 
-[node name="Card" type="TextureRect" parent="."]
+[node name="Card" type="TextureRect" parent="." unique_id=1713935115]
 material = SubResource("ShaderMaterial_1wmlj")
 layout_mode = 2
 size_flags_vertical = 4
@@ -127,10 +127,10 @@ script = ExtResource("6_bv4or")
 tilt_amount = 0.25
 metadata/_edit_use_anchors_ = true
 
-[node name="SubViewport" type="SubViewport" parent="Card"]
+[node name="SubViewport" type="SubViewport" parent="Card" unique_id=1474516201]
 size = Vector2i(170, 255)
 
-[node name="Icon" type="TextureRect" parent="Card/SubViewport"]
+[node name="Icon" type="TextureRect" parent="Card/SubViewport" unique_id=1196510847]
 texture_filter = 2
 offset_right = 170.0
 offset_bottom = 255.0
@@ -141,11 +141,11 @@ expand_mode = 5
 stretch_mode = 5
 metadata/_edit_use_anchors_ = true
 
-[node name="Indicator" type="Sprite2D" parent="Card/SubViewport/Icon"]
+[node name="Indicator" type="Sprite2D" parent="Card/SubViewport/Icon" unique_id=167741547]
 position = Vector2(16, 16)
 texture = ExtResource("8_564et")
 
-[node name="Overlay" type="PanelContainer" parent="Card/SubViewport/Icon"]
+[node name="Overlay" type="PanelContainer" parent="Card/SubViewport/Icon" unique_id=1752534742]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -155,11 +155,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_dx0u5")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Card/SubViewport/Icon/Overlay"]
+[node name="HBoxContainer" type="HBoxContainer" parent="Card/SubViewport/Icon/Overlay" unique_id=1572627522]
 layout_mode = 2
 size_flags_vertical = 8
 
-[node name="Title" type="Label" parent="Card/SubViewport/Icon/Overlay/HBoxContainer"]
+[node name="Title" type="Label" parent="Card/SubViewport/Icon/Overlay/HBoxContainer" unique_id=882255913]
 custom_minimum_size = Vector2(16, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -169,11 +169,11 @@ text = "Title"
 label_settings = ExtResource("7_bv4or")
 autowrap_mode = 2
 
-[node name="VSeparator" type="VSeparator" parent="Card/SubViewport/Icon/Overlay/HBoxContainer"]
+[node name="VSeparator" type="VSeparator" parent="Card/SubViewport/Icon/Overlay/HBoxContainer" unique_id=1400094172]
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_7wmau")
 
-[node name="Playtime" type="Label" parent="Card/SubViewport/Icon/Overlay/HBoxContainer"]
+[node name="Playtime" type="Label" parent="Card/SubViewport/Icon/Overlay/HBoxContainer" unique_id=772116203]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
@@ -182,19 +182,19 @@ text = "Playtime"
 label_settings = ExtResource("7_bv4or")
 horizontal_alignment = 2
 
-[node name="Border" type="Panel" parent="."]
+[node name="Border" type="Panel" parent="." unique_id=1829765762]
 unique_name_in_owner = true
 z_index = -1
 layout_mode = 2
 mouse_filter = 2
 theme_override_styles/panel = ExtResource("4_opu10")
 
-[node name="FileCover" type="NativeFileDialog" parent="."]
+[node name="FileCover" type="NativeFileDialog" parent="." unique_id=1753099782]
 title = "Open a File"
 file_mode = 0
 filters = PackedStringArray("png", "jpg", "bmp")
 
-[node name="AppContext" type="PopupMenu" parent="."]
+[node name="AppContext" type="PopupMenu" parent="." unique_id=268027464]
 oversampling_override = 1.0
 size = Vector2i(176, 148)
 theme = SubResource("Theme_orjtu")
@@ -206,8 +206,7 @@ theme_override_styles/separator = SubResource("StyleBoxLine_mnvh7")
 script = ExtResource("10_1wmlj")
 metadata/_custom_type_script = "uid://cckvqvaag3m1e"
 
-[node name="AppProperties" parent="." instance=ExtResource("5_75i4n")]
-oversampling_override = 1.0
+[node name="AppProperties" parent="." unique_id=604963961 instance=ExtResource("5_75i4n")]
 visible = false
 
 [connection signal="file_selected" from="FileCover" to="." method="_on_file_cover_file_selected"]

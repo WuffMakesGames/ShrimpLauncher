@@ -1,28 +1,44 @@
-[gd_scene load_steps=4 format=3 uid="uid://b813qk6u7eveh"]
+[gd_scene format=3 uid="uid://b813qk6u7eveh"]
 
 [ext_resource type="Script" uid="uid://e63iop7wcahi" path="res://addons/icon_explorer/internal/ui/detail_panel/list_field.gd" id="1_wb7ty"]
 [ext_resource type="PackedScene" uid="uid://bonqki0uorlhq" path="res://addons/icon_explorer/internal/ui/detail_panel/field_title.tscn" id="2_gcg2e"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pra2s"]
+content_margin_left = 4.0
+content_margin_top = 0.0
+content_margin_right = 4.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 0.365, 0.365, 1)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_detail = 1
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wghjy"]
 
-[node name="list_field" type="VBoxContainer" node_paths=PackedStringArray("_list", "_title")]
+[node name="list_field" type="VBoxContainer" unique_id=466717001 node_paths=PackedStringArray("_list", "_title")]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_wb7ty")
+items = PackedStringArray()
 _list = NodePath("margin_container/item_list")
 _title = NodePath("title_panel")
 
-[node name="title_panel" parent="." instance=ExtResource("2_gcg2e")]
+[node name="title_panel" parent="." unique_id=57166524 instance=ExtResource("2_gcg2e")]
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pra2s")
 
-[node name="margin_container" type="MarginContainer" parent="."]
+[node name="margin_container" type="MarginContainer" parent="." unique_id=1383464106]
 layout_mode = 2
 theme_override_constants/margin_left = 16
 
-[node name="item_list" type="ItemList" parent="margin_container"]
+[node name="item_list" type="ItemList" parent="margin_container" unique_id=1430972402]
 layout_mode = 2
 focus_mode = 0
 theme_override_styles/panel = SubResource("StyleBoxEmpty_wghjy")

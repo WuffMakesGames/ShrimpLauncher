@@ -1,9 +1,38 @@
-[gd_scene load_steps=6 format=3 uid="uid://c3s1t8hiu6xll"]
+[gd_scene format=3 uid="uid://c3s1t8hiu6xll"]
 
 [ext_resource type="Script" uid="uid://b1qee7jc05l0w" path="res://addons/icon_explorer/internal/ui/detail_panel/detail_panel.gd" id="1_2iwjs"]
 [ext_resource type="Script" uid="uid://cc7f3lnfrmsfx" path="res://addons/icon_explorer/internal/ui/detail_panel/toolbar.gd" id="2_rtuoh"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_p1g3s"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2emip"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 0.365, 0.365, 1)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_detail = 1
+
+[sub_resource type="DPITexture" id="DPITexture_1ex22"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><path fill=\"#ff5d5d\" d=\"M2 1v8.586l1.293-1.293a1 1 0 0 1 1.414 0L7 10.587l2.293-2.293a1 1 0 0 1 1.414 0L13 10.586l1-1V6H9V1H2zm8 0v4h4zm-6 9.414-2 2V15h12v-2.586l-.293.293a1 1 0 0 1-1.414 0L10 10.414l-2.293 2.293a1 1 0 0 1-1.414 0L4 10.414z\"/></svg>
+"
+
+[sub_resource type="Image" id="Image_chqx3"]
+data = {
+"data": PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 0, 0, 0, 0, 255, 92, 92, 254, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 0, 0, 0, 0, 255, 93, 93, 255, 255, 92, 92, 254, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 0, 0, 0, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 92, 92, 254, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 0, 0, 0, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 92, 92, 254, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 92, 92, 255, 255, 89, 89, 217, 255, 93, 93, 221, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 92, 92, 255, 255, 89, 89, 217, 255, 93, 93, 221, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 91, 91, 195, 0, 0, 0, 0, 0, 0, 0, 0, 255, 91, 91, 195, 255, 93, 93, 255, 255, 92, 92, 255, 255, 93, 93, 192, 0, 0, 0, 0, 0, 0, 0, 0, 255, 91, 91, 195, 255, 93, 93, 255, 255, 92, 92, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 90, 90, 201, 255, 92, 92, 199, 0, 0, 0, 0, 255, 91, 91, 195, 255, 91, 91, 195, 0, 0, 0, 0, 255, 90, 90, 201, 255, 92, 92, 199, 0, 0, 0, 0, 255, 91, 91, 195, 255, 91, 91, 195, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 90, 90, 201, 255, 92, 92, 255, 255, 92, 92, 255, 255, 88, 88, 198, 0, 0, 0, 0, 0, 0, 0, 0, 255, 90, 90, 201, 255, 92, 92, 255, 255, 92, 92, 255, 255, 88, 88, 198, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 92, 92, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 90, 90, 224, 255, 91, 91, 226, 255, 92, 92, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 90, 90, 224, 255, 91, 91, 226, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+"format": "RGBA8",
+"height": 16,
+"mipmaps": false,
+"width": 16
+}
+
+[sub_resource type="ImageTexture" id="ImageTexture_w554k"]
+image = SubResource("Image_chqx3")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0v6yn"]
 draw_center = false
@@ -15,7 +44,7 @@ border_color = Color(0.439216, 0.729412, 0.980392, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_brt2g"]
 
-[node name="detail_panel" type="PanelContainer" node_paths=PackedStringArray("_detail_container", "_hint_container", "_toolbar", "_detail_tabs", "_icon", "_preview_background", "_preview_panel", "_name", "_collection", "_size", "_toolbar_panel")]
+[node name="detail_panel" type="PanelContainer" unique_id=1172758817 node_paths=PackedStringArray("_detail_container", "_hint_container", "_toolbar", "_detail_tabs", "_icon", "_preview_background", "_preview_panel", "_name", "_collection", "_size", "_toolbar_panel")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -37,88 +66,92 @@ _collection = NodePath("detail_container/toolbar_panel/toolbar/collection")
 _size = NodePath("detail_container/v_box_container/size")
 _toolbar_panel = NodePath("detail_container/toolbar_panel")
 
-[node name="detail_container" type="VBoxContainer" parent="."]
+[node name="detail_container" type="VBoxContainer" parent="." unique_id=473557297]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 0
 
-[node name="toolbar_panel" type="PanelContainer" parent="detail_container"]
+[node name="toolbar_panel" type="PanelContainer" parent="detail_container" unique_id=1152684457]
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2emip")
 
-[node name="toolbar" type="HBoxContainer" parent="detail_container/toolbar_panel" node_paths=PackedStringArray("_save_button", "_save_colored_button")]
+[node name="toolbar" type="HBoxContainer" parent="detail_container/toolbar_panel" unique_id=619084492 node_paths=PackedStringArray("_save_button", "_save_colored_button")]
 layout_mode = 2
 script = ExtResource("2_rtuoh")
 _save_button = NodePath("save")
 _save_colored_button = NodePath("save_in_color")
 
-[node name="save" type="Button" parent="detail_container/toolbar_panel/toolbar"]
+[node name="save" type="Button" parent="detail_container/toolbar_panel/toolbar" unique_id=472847960]
 layout_mode = 2
 tooltip_text = "Save original"
+icon = SubResource("DPITexture_1ex22")
 
-[node name="save_in_color" type="Button" parent="detail_container/toolbar_panel/toolbar"]
+[node name="save_in_color" type="Button" parent="detail_container/toolbar_panel/toolbar" unique_id=713307659]
 layout_mode = 2
 tooltip_text = "Save colored"
+icon = SubResource("ImageTexture_w554k")
 
-[node name="control" type="Control" parent="detail_container/toolbar_panel/toolbar"]
+[node name="control" type="Control" parent="detail_container/toolbar_panel/toolbar" unique_id=820369414]
 custom_minimum_size = Vector2(16, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="collection" type="Label" parent="detail_container/toolbar_panel/toolbar"]
+[node name="collection" type="Label" parent="detail_container/toolbar_panel/toolbar" unique_id=1113801023]
 layout_mode = 2
 
-[node name="v_box_container" type="VBoxContainer" parent="detail_container"]
+[node name="v_box_container" type="VBoxContainer" parent="detail_container" unique_id=947701342]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="size" type="Label" parent="detail_container/v_box_container"]
+[node name="size" type="Label" parent="detail_container/v_box_container" unique_id=589053638]
 layout_mode = 2
 
-[node name="preview" type="PanelContainer" parent="detail_container/v_box_container"]
+[node name="preview" type="PanelContainer" parent="detail_container/v_box_container" unique_id=258187416]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_0v6yn")
 
-[node name="background" type="TextureRect" parent="detail_container/v_box_container/preview"]
+[node name="background" type="TextureRect" parent="detail_container/v_box_container/preview" unique_id=617215714]
 visible = false
 layout_mode = 2
 expand_mode = 3
 stretch_mode = 2
 
-[node name="icon" type="TextureRect" parent="detail_container/v_box_container/preview"]
+[node name="icon" type="TextureRect" parent="detail_container/v_box_container/preview" unique_id=1681978777]
 layout_mode = 2
 expand_mode = 3
 stretch_mode = 5
 
-[node name="name" type="Label" parent="detail_container/v_box_container"]
+[node name="name" type="Label" parent="detail_container/v_box_container" unique_id=2002036369]
 layout_mode = 2
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="h_separator" type="HSeparator" parent="detail_container/v_box_container"]
+[node name="h_separator" type="HSeparator" parent="detail_container/v_box_container" unique_id=2033984280]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="scroll_container" type="ScrollContainer" parent="detail_container/v_box_container"]
+[node name="scroll_container" type="ScrollContainer" parent="detail_container/v_box_container" unique_id=1826236676]
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 3
 
-[node name="detail_tabs" type="TabContainer" parent="detail_container/v_box_container/scroll_container"]
+[node name="detail_tabs" type="TabContainer" parent="detail_container/v_box_container/scroll_container" unique_id=1905761581]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxEmpty_brt2g")
+current_tab = 0
 tabs_visible = false
 
-[node name="hint_container" type="CenterContainer" parent="."]
-visible = false
+[node name="hint_container" type="CenterContainer" parent="." unique_id=1401512487]
 layout_mode = 2
 
-[node name="label" type="Label" parent="hint_container"]
+[node name="label" type="Label" parent="hint_container" unique_id=57017469]
 layout_mode = 2
 text = "Select an icon"
 horizontal_alignment = 1
