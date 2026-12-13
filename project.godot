@@ -29,7 +29,7 @@ file_logging/enable_file_logging=true
 
 [display]
 
-window/size/viewport_width=965
+window/size/viewport_width=1012
 window/size/viewport_height=700
 
 [editor_plugins]
