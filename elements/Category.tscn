@@ -55,6 +55,7 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_wpk3r")
 
 [node name="Dummy" type="Control" parent="PanelContainer" unique_id=1323429159]
 layout_mode = 2
+mouse_filter = 1
 
 [node name="Items" type="HFlowContainer" parent="PanelContainer/Dummy" unique_id=1073318191]
 layout_mode = 1

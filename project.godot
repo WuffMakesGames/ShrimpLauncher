@@ -19,7 +19,6 @@ config/windows_native_icon="res://assets/images/shrimp.ico"
 [autoload]
 
 Global="*res://globals/Global.tscn"
-uuid="*res://addons/uuid/uuid.gd"
 DiscordRPCLoader="*res://addons/discord-rpc-gd/nodes/discord_autoload.gd"
 Discord="*res://globals/Discord.tscn"
 Launcher="*res://globals/Launcher.tscn"
@@ -113,6 +112,10 @@ ui_accept={
 "script": null
 )]
 }
+
+[input_devices]
+
+joypads/ignore_joypad_on_unfocused_application=true
 
 [rendering]
 

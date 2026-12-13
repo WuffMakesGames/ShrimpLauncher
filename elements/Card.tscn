@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://m012evoarcca"]
+
+[ext_resource type="Shader" uid="uid://6ysx0fhpv5ji" path="res://addons/reeboo_card_fx/shaders/shine_sweep.gdshader" id="1_7g07n"]
+[ext_resource type="Script" uid="uid://iqqf47q30l0i" path="res://elements/scripts/card.gd" id="2_7g07n"]
+[ext_resource type="Material" uid="uid://cegtnde5ttjqb" path="res://resources/cards/CardMaterial.tres" id="3_1gilk"]
+[ext_resource type="Texture2D" uid="uid://ci1ifdfhrndd4" path="res://assets/images/default_grid.png" id="3_ahtj4"]
+[ext_resource type="Texture2D" uid="uid://b8vauk5sbhk0k" path="res://assets/icons/loader-2.svg" id="4_inthc"]
+[ext_resource type="LabelSettings" uid="uid://5bnat3gcjl3" path="res://resources/cards/CardLabelSettings.tres" id="5_iieg7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1wmlj"]
+shader = ExtResource("1_7g07n")
+shader_parameter/tilt = Vector2(0, 0)
+shader_parameter/max_tilt_deg = 16.0
+shader_parameter/fov_deg = 55.0
+shader_parameter/flip = 0.0
+shader_parameter/margin = 0.14
+shader_parameter/card_size = Vector2(0, 0)
+shader_parameter/corner_radius = 0.0249999994412
+shader_parameter/hover = 0.0
+shader_parameter/hover_brightness = 0.0
+shader_parameter/light_strength = 0.35
+shader_parameter/glare = 0.22
+shader_parameter/shadow_strength = 0.249999994412
+shader_parameter/shadow_softness = 0.06
+shader_parameter/shadow_offset = Vector2(0.025, 0.04)
+shader_parameter/back_tint = Color(1, 1, 1, 1)
+shader_parameter/global_tint = Color(1, 1, 1, 1)
+shader_parameter/strength = 0.0
+shader_parameter/shine_color = Color(1, 0.98, 0.92, 1)
+shader_parameter/width = 0.12
+shader_parameter/angle_deg = 60.0
+shader_parameter/interval = 2.6
+shader_parameter/sweep_time = 0.9
+shader_parameter/tilt_response = 1.0
+shader_parameter/bright_parts_only = 0.3
+shader_parameter/sweep_position = -1.0
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_7g07n"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dx0u5"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7wmau"]
+
+[node name="Card" type="TextureRect" unique_id=1433323858 node_paths=PackedStringArray("labelTitle", "labelPlaytime")]
+texture_filter = 2
+material = SubResource("ShaderMaterial_1wmlj")
+mouse_filter = 2
+texture = SubResource("ViewportTexture_7g07n")
+expand_mode = 5
+stretch_mode = 5
+script = ExtResource("2_7g07n")
+labelTitle = NodePath("SubViewport/Icon/Overlay/HBoxContainer/Title")
+labelPlaytime = NodePath("SubViewport/Icon/Overlay/HBoxContainer/Playtime")
+overlayMaterial = ExtResource("3_1gilk")
+hover_mode = 1
+tilt_amount = 0.25
+hover_scale = 1.1
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=959665868]
+size = Vector2i(170, 255)
+
+[node name="Icon" type="TextureRect" parent="SubViewport" unique_id=357473341]
+offset_right = 170.0
+offset_bottom = 255.0
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("3_ahtj4")
+expand_mode = 5
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="Indicator" type="Sprite2D" parent="SubViewport/Icon" unique_id=228212258]
+position = Vector2(16, 16)
+texture = ExtResource("4_inthc")
+
+[node name="Overlay" type="PanelContainer" parent="SubViewport/Icon" unique_id=967052886]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_dx0u5")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SubViewport/Icon/Overlay" unique_id=824275449]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="Title" type="Label" parent="SubViewport/Icon/Overlay/HBoxContainer" unique_id=1858885799]
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+theme_type_variation = &"GridLabel"
+text = "Title"
+label_settings = ExtResource("5_iieg7")
+autowrap_mode = 2
+
+[node name="VSeparator" type="VSeparator" parent="SubViewport/Icon/Overlay/HBoxContainer" unique_id=1976953648]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_7wmau")
+
+[node name="Playtime" type="Label" parent="SubViewport/Icon/Overlay/HBoxContainer" unique_id=1152766634]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_type_variation = &"GridLabel"
+text = "Playtime"
+label_settings = ExtResource("5_iieg7")
+horizontal_alignment = 2
